@@ -1,0 +1,36 @@
+Remove the entire Living Scene from the portfolio.
+
+Delete:
+
+- Cat component
+- Formula 1 car component
+- LivingScene component
+- Related SVG assets
+- Idle animations
+- Hover interactions
+- Click interactions
+- Any associated styles
+- Any imports
+- Any state/hooks used only for the Living Scene
+
+Restore the empty space exactly as it was before this feature.
+
+Do not modify:
+
+- Layout
+- Typography
+- Colors
+- Sections
+- Profile photo
+- Background
+- Animations
+- Navigation
+
+Clean up the codebase by removing any unused files, imports and dependencies created for the Living Scene.
+
+Run npm run build before finishing.
+
+Finally summarize:
+- Files deleted
+- Files modified
+- Build result

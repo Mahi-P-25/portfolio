@@ -1,0 +1,317 @@
+REFERENCE-BASED CINEMATIC POLISH
+
+Before making any changes:
+
+1. Read the entire project.
+2. Study the file:
+
+reference/cinematic_reference.mp4
+
+Treat it ONLY as design inspiration.
+
+DO NOT copy:
+
+- layout
+- components
+- animations
+- colors
+- artwork
+- branding
+- content
+
+Instead, study only:
+
+• atmosphere
+• pacing
+• rhythm
+• typography
+• lighting
+• composition
+• spacing
+• depth
+• elegance
+• premium feeling
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This is NOT a redesign.
+
+Preserve:
+
+- existing layout
+- existing sections
+- responsiveness
+- accessibility
+- branding
+- content
+
+Improve only the craftsmanship.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Focus on refining:
+
+• hero atmosphere
+• profile photo presentation
+• background lighting
+• subtle depth
+• premium spacing
+• typography
+• hover interactions
+• section transitions
+• premium micro-interactions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Profile Image
+
+Keep the circular profile image.
+
+Improve it with:
+
+- elegant spotlight
+- soft radial glow
+- premium shadow
+- subtle mouse parallax
+- glass reflection
+- thin accent ring
+- slight floating motion
+
+No neon.
+
+No rotating borders.
+
+No gaming effects.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background
+
+Keep the background dark.
+
+Improve it using:
+
+- layered radial gradients
+- subtle vignette
+- premium depth
+- cinematic ambience
+
+No bright colors.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Motion
+
+Refine existing animations only.
+
+Use:
+
+- smoother easing
+- slower transitions
+- premium timing
+
+Avoid flashy effects.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Performance
+
+Reuse existing components.
+
+Do not add unnecessary libraries.
+
+Keep Lighthouse performance high.
+
+Run:
+
+npm run build
+
+Stop only after the build succeeds.
+
+Finally summarize every refinement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SIGNATURE CAT COMPANION
+
+Create one memorable hidden interaction.
+
+The portfolio should have a tiny cat companion that quietly lives inside the website.
+
+This should become the signature personality of the portfolio.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Design Style
+
+The cat must be:
+
+• Minimal
+• Elegant
+• SVG based
+• Monochrome
+• Soft shadows
+• Premium illustration
+• Japanese minimal aesthetic
+
+Do NOT use:
+
+✗ cartoon style
+✗ anime style
+✗ bright colors
+✗ childish expressions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Behaviour
+
+The cat should feel alive.
+
+Idle:
+
+• slow breathing
+• occasional blinking
+• tail slowly moves
+• small stretch every few minutes
+
+Movement:
+
+When entering a new major section:
+
+The cat calmly walks to another nearby location.
+
+Movement should feel natural.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sleeping
+
+If the visitor is inactive for 8–10 seconds:
+
+The cat slowly curls into a sleeping position.
+
+Occasionally show one tiny floating "Z".
+
+When the visitor scrolls again:
+
+The cat wakes up.
+
+Stretches.
+
+Returns to sitting.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mouse Interaction
+
+When the cursor comes close:
+
+The cat simply looks toward the cursor.
+
+Nothing exaggerated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Click Interaction
+
+The cat should be clickable.
+
+Each click should trigger ONE random message.
+
+Use a beautiful floating speech bubble.
+
+Examples:
+
+🐾 Meow.
+
+☕ Coffee break approved.
+
+💻 Currently supervising the code.
+
+🏎️ Waiting for race day.
+
+✨ Curiosity unlocked.
+
+😴 Five more minutes...
+
+📦 Deploying happiness...
+
+🌙 Good code takes patience.
+
+🐈 Approved.
+
+🚀 Build successful.
+
+🌿 Keep learning.
+
+The bubble should:
+
+• fade in
+• stay visible for about 2 seconds
+• fade away
+
+Choose one random message each click.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Special Behaviour
+
+If the visitor clicks the cat 10 times:
+
+Display:
+
+"Okay okay... back to coding. 🐾"
+
+If the visitor clicks 25 times:
+
+Display:
+
+"You found one of the hidden easter eggs."
+
+No further rewards.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Footer Behaviour
+
+Near the Contact section:
+
+The cat should move beside the coffee mug.
+
+It sits peacefully while tiny steam rises from the coffee.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Performance
+
+Use SVG.
+
+Use Framer Motion.
+
+No image assets.
+
+No heavy JavaScript.
+
+Keep animations at 60 FPS.
+
+Respect prefers-reduced-motion.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Design Philosophy
+
+The cat should never steal attention.
+
+Most visitors should notice it only after spending time on the website.
+
+It should make the portfolio feel warm, memorable and handcrafted.
+
+The first impression must remain:
+
+Professional.
+
+The second impression should become:
+
+"Oh... that's adorable."
+
+That emotional moment is intentional.

@@ -1,0 +1,526 @@
+This is the second refinement pass.
+
+The website already has a solid design.
+
+Do NOT redesign the website.
+
+Keep the existing layout, design language, and architecture.
+
+The goal now is to make the portfolio feel more personal, authentic, and memorable while remaining highly professional.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Add my professional profile photo.
+
+Create a folder:
+
+public/images/
+
+Use:
+
+public/images/profile.jpg
+
+If the image is not present, gracefully display a clean placeholder without breaking the layout.
+
+The profile image should be:
+
+• Circular
+• High quality
+• Slight border
+• Soft shadow
+• Perfectly aligned
+• Responsive
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. Improve the introduction.
+
+Do NOT exaggerate.
+
+Do NOT use marketing language.
+
+Use something similar to:
+
+"Mahi Vardhan
+
+B.Tech Electronics and Communication Engineering Student
+at VIT-AP University.
+
+I'm passionate about building software, solving problems, and continuously learning through real-world projects.
+
+I'm currently exploring software engineering while expanding my knowledge of modern development practices."
+
+Keep it short.
+Keep it authentic.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. Expand the About section.
+
+Instead of only describing skills,
+
+tell a story.
+
+Include:
+
+• Why I became interested in technology.
+
+• Why I enjoy creating projects.
+
+• My mindset toward learning.
+
+• My long-term goal of becoming a software engineer.
+
+Write naturally.
+
+Do NOT sound AI-generated.
+
+Do NOT sound like a corporate biography.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. Improve the Projects section.
+
+Remove any "Live Demo" buttons.
+
+Each project card should contain:
+
+• Project name
+• Short description
+• Technologies used
+• GitHub button
+• Status (Completed / In Progress / Coming Soon)
+
+Leave the layout ready for future projects.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. Improve the Learning Journey.
+
+Instead of listing technologies,
+
+create a timeline showing growth.
+
+Example milestones:
+
+• Started B.Tech at VIT-AP
+• Began learning programming
+• Built my first portfolio
+• Published projects on GitHub
+
+Keep it authentic.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6. Add a "Current Focus" section.
+
+Keep it minimal.
+
+Example:
+
+Current Focus
+
+• Building meaningful software projects
+
+• Improving problem-solving skills
+
+• Learning through consistent practice
+
+No percentages.
+No progress bars.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+7. Improve micro-interactions.
+
+Buttons should feel satisfying.
+
+Cards should feel premium.
+
+Hover transitions should be smoother.
+
+Scrolling should remain subtle.
+
+Do not add flashy animations.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+8. Improve the footer.
+
+Instead of a generic copyright,
+
+Create a simple personal ending.
+
+Example:
+
+"Designed and built with care by Mahi Vardhan."
+
+Show:
+
+GitHub
+
+LinkedIn
+
+Email
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+9. Improve SEO.
+
+Use my name throughout the metadata.
+
+Title:
+
+Mahi Vardhan | Portfolio
+
+Meta description:
+
+Personal portfolio of Mahi Vardhan, an aspiring software engineer and B.Tech ECE student at VIT-AP University.
+
+Add Open Graph metadata.
+
+Add favicon support.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+10. Final polish.
+
+Review every page.
+
+Improve spacing where necessary.
+
+Improve typography.
+
+Improve visual balance.
+
+Question every design decision.
+
+Do not add unnecessary features.
+
+The website should feel intentional, handcrafted, elegant, and professional.
+
+Build something that I can confidently share on GitHub, LinkedIn, internship applications, and future job opportunities.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+11. Create one signature interaction.
+
+The portfolio already has a strong design.
+
+Do NOT add more animations.
+
+Instead, create ONE memorable interaction around the profile photo.
+
+The interaction should feel premium and handcrafted.
+
+Requirements:
+
+• The profile photo should remain circular.
+• Add a very soft ambient glow behind the image.
+• Add a subtle premium border.
+• Add a realistic soft shadow.
+
+Desktop only:
+
+• When the cursor approaches the profile photo,
+  it should gently react.
+
+• Apply a very small parallax effect.
+  Maximum movement:
+  4–6 pixels.
+
+• Scale the image very slightly.
+  Maximum scale:
+  1.03
+
+• The glow should become slightly stronger.
+
+• Movement should use spring animation.
+
+• Everything must smoothly return to its original state
+  when the mouse leaves.
+
+Do NOT rotate the image.
+
+Do NOT tilt it dramatically.
+
+Do NOT make it feel like a 3D card.
+
+Do NOT use flashy hover effects.
+
+Mobile:
+
+Disable all mouse interactions.
+
+Keep the image static.
+
+Performance:
+
+The interaction must stay at 60 FPS.
+
+The movement should feel almost invisible.
+
+Visitors should think:
+
+"Something feels premium."
+
+—not—
+
+"Look at that animation."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12. Final Design Review
+
+Review the entire portfolio as if it were being judged
+by senior frontend engineers.
+
+Check:
+
+• Visual hierarchy
+• Typography
+• Consistent spacing
+• Accessibility
+• Mobile responsiveness
+• Animation quality
+• Color balance
+• Button consistency
+• Section flow
+• Overall polish
+
+If anything looks generic,
+improve it.
+
+If anything feels AI-generated,
+refine it.
+
+The final website should feel handcrafted,
+minimal,
+premium,
+professional,
+and memorable.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+16. Professional Profile Photo (High Priority)
+
+Use the image located at:
+
+public/images/profile.jpg
+
+I will provide this image.
+
+This is my official professional portfolio photo.
+
+Do NOT crop it aggressively.
+
+Keep the composition natural.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Photo Presentation
+
+The photo should become one of the visual anchors of the landing section.
+
+Presentation should feel similar to premium product websites.
+
+Requirements:
+
+• Circular image
+• High quality rendering
+• Perfect object-fit
+• Responsive
+• Crisp edges
+• Lazy loaded
+• No layout shift
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Styling
+
+Create an elegant presentation.
+
+Use:
+
+• Thin premium border (1.5px)
+• Soft shadow
+• Extremely subtle ambient glow
+• Slight depth
+
+The border should blend into the design.
+
+Avoid:
+
+✗ Thick borders
+✗ Neon glow
+✗ Heavy shadows
+✗ Glassmorphism
+✗ Animated rings
+✗ Fancy frames
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Lighting
+
+Use a soft radial spotlight behind the profile image.
+
+The spotlight should subtly blend into the page background.
+
+Opacity should remain low.
+
+It should create depth rather than attract attention.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Desktop Interaction
+
+Create ONE signature interaction.
+
+When the mouse approaches the profile photo:
+
+• Scale to 1.03
+• Translate using subtle parallax (maximum 4–6px)
+• Slightly increase ambient glow
+• Slightly soften the shadow
+
+Use spring animation.
+
+Everything should smoothly return when the mouse leaves.
+
+No rotation.
+
+No dramatic tilt.
+
+No 3D card effect.
+
+The interaction should feel almost invisible.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mobile
+
+Disable mouse interactions.
+
+Keep the image perfectly centered.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Landing Layout
+
+Do NOT create a generic hero section.
+
+Instead create a calm editorial layout.
+
+The profile image should sit naturally beside the introduction.
+
+Layout inspiration:
+
+        ( Profile Photo )
+
+        Mahi Vardhan
+
+B.Tech Electronics and Communication Engineering
+VIT-AP University
+
+Building software through curiosity,
+consistency, and real-world projects.
+
+[ Explore My Work ]
+
+GitHub     LinkedIn
+
+The layout should feel balanced and spacious.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Image Optimization
+
+Optimize the image.
+
+Maintain sharpness.
+
+Prevent CLS (layout shift).
+
+Keep loading fast.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Final Goal
+
+When someone opens the website, the first impression should be:
+
+Professional.
+
+Calm.
+
+Premium.
+
+Confident.
+
+Authentic.
+
+The photo should complement the website—not dominate it.
+
+It should feel like the website was designed around the person rather than simply placing a picture on a webpage.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+17. Premium Portrait Presentation
+
+The profile photograph should become the visual centerpiece of the landing section.
+
+Do NOT use obvious glow effects.
+
+Instead, create depth through light.
+
+Behind the profile image:
+
+• Add a very soft radial spotlight.
+• Use a warm champagne/gold tone.
+• Keep opacity between 8%–12%.
+• Blend naturally into the background.
+
+Suggested colors:
+
+#F6E7C1
+#E8D4A2
+#C8A96A
+
+The glow should feel similar to luxury product photography.
+
+It should never look like an aura.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Portrait Hover Interaction
+
+Desktop only.
+
+When the cursor approaches:
+
+• Scale image to 1.03
+• Mouse parallax (maximum 5px)
+• Slightly brighten the spotlight
+• Increase shadow softness
+• Smooth spring animation
+
+Do NOT rotate.
+
+Do NOT tilt.
+
+Do NOT create a 3D card.
+
+Do NOT add neon lighting.
+
+Everything should feel subtle and intentional.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background Lighting
+
+Allow the spotlight behind the portrait to softly blend into the page.
+
+It should create separation between the portrait and the dark background.
+
+The visitor should feel depth rather than notice an effect.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

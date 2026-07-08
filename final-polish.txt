@@ -1,0 +1,273 @@
+This is the FINAL POLISH phase.
+
+The portfolio is already built.
+
+DO NOT redesign it.
+
+DO NOT change the overall design language.
+
+DO NOT add unnecessary animations.
+
+Treat this like preparing a product for launch.
+
+Every change should improve quality, not complexity.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOAL
+
+Imagine this portfolio will be reviewed by:
+
+• Senior Frontend Engineers
+• UI/UX Designers
+• Recruiters
+• Engineering Managers
+
+The final result should feel handcrafted.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Visual Polish
+
+Review every section.
+
+Improve:
+
+• spacing
+• alignment
+• margins
+• paddings
+• whitespace
+• visual rhythm
+
+Every section should breathe.
+
+Nothing should feel cramped.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. Premium Background
+
+The background currently works.
+
+Improve it carefully.
+
+Create depth using:
+
+• subtle radial gradients
+• soft spotlight lighting
+• extremely subtle vignette
+• almost invisible film grain
+
+No particles.
+
+No moving backgrounds.
+
+No neon.
+
+No bright gradients.
+
+Think:
+
+Apple
+
+Linear
+
+Nothing
+
+Porsche
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. Typography Polish
+
+Spend time refining typography.
+
+Improve:
+
+• heading sizes
+• paragraph widths
+• line-height
+• letter spacing
+• hierarchy
+
+Body text should never become difficult to read.
+
+Long paragraphs should have comfortable reading width.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. Navigation Polish
+
+Navigation should feel premium.
+
+Improve:
+
+• hover transitions
+• active state
+• scroll behavior
+
+The active section indicator should be subtle.
+
+No flashy underline animations.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. Project Cards
+
+The project section should become the strongest part of the portfolio.
+
+Improve every card.
+
+Cards should have:
+
+• better spacing
+• stronger typography
+• premium hover transitions
+• elegant borders
+• subtle shadows
+
+Do not increase animation.
+
+Increase quality.
+
+Future GitHub projects should fit naturally.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6. Portrait Polish
+
+Review the profile image.
+
+Improve:
+
+• lighting
+• spacing
+• responsiveness
+• hover interaction
+
+The portrait should feel integrated into the design.
+
+Not simply placed there.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+7. Micro Interactions
+
+Review every button.
+
+Review every card.
+
+Review every icon.
+
+Review every link.
+
+Small improvements only.
+
+Buttons should feel satisfying.
+
+Nothing should feel over-animated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+8. Mobile Experience
+
+Review every screen size.
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+Fix:
+
+• spacing
+• overflow
+• typography
+• button sizes
+
+Nothing should break.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+9. Accessibility
+
+Improve:
+
+• keyboard navigation
+• focus states
+• semantic HTML
+• aria labels
+• color contrast
+
+Accessibility should not reduce aesthetics.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+10. Performance
+
+Optimize everything.
+
+Review:
+
+• bundle size
+• lazy loading
+• images
+• animation performance
+
+Aim for:
+
+90+ Lighthouse
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+11. GitHub Ready Projects
+
+Prepare the project section for future growth.
+
+Every project card should support:
+
+• title
+• description
+• technologies
+• GitHub link
+• status
+• featured image (optional)
+
+Do NOT fetch GitHub yet.
+
+Just build the architecture.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12. Final Review
+
+Review the entire portfolio.
+
+Question every design decision.
+
+If something feels generic,
+improve it.
+
+If something feels AI-generated,
+refine it.
+
+If something feels unnecessary,
+remove it.
+
+Do not add features.
+
+Improve craftsmanship.
+
+The visitor should think:
+
+"This feels intentional."
+
+"This feels premium."
+
+"This feels built by someone who genuinely cares."
+
+That is the goal.

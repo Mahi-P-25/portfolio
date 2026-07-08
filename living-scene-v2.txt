@@ -1,0 +1,366 @@
+PHASE 1.5 — LIVING SCENE V2
+
+Read the entire project before making any changes.
+
+This is NOT a redesign.
+
+The portfolio layout, typography, spacing, colors and sections must remain exactly as they are.
+
+The only goal of this phase is to transform the empty right-side space into a small living scene.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GOAL
+
+I want visitors to first notice the portfolio.
+
+Only after a few seconds should they discover a tiny living cat and an F1 car.
+
+The experience should feel premium, cinematic and handcrafted.
+
+Think "Apple product page meets Studio Ghibli attention to detail."
+
+Never childish.
+
+Never distracting.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LOCATION
+
+Use ONLY the unused empty area beside the content.
+
+Never place the cat or the car over text.
+
+Never move them around the entire website.
+
+They live only inside this dedicated scene.
+
+Think of it like a tiny diorama.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+THE CAT
+
+Completely redesign the existing cat.
+
+The current blob-like cat must be replaced.
+
+Create a premium SVG cat.
+
+Style:
+
+• elegant silhouette
+• inspired by minimalist Japanese illustration
+• smooth curves
+• beautiful proportions
+• expressive large eyes
+• sitting naturally
+• long elegant tail
+• soft ears
+• small nose
+• premium line quality
+
+Avoid:
+
+• emoji
+• cartoon mascot
+• blob shape
+• exaggerated expressions
+• gaming style
+
+The cat should immediately feel alive.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ANATOMY
+
+Separate the SVG into independent parts.
+
+Head
+
+Body
+
+Eyes
+
+Upper eyelids
+
+Tail
+
+Left ear
+
+Right ear
+
+Chest
+
+Front paws
+
+Back paws
+
+These parts must be individually animatable.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IDLE BEHAVIOUR
+
+The cat should NEVER continuously animate.
+
+Everything should feel natural.
+
+Examples:
+
+• slow breathing
+• blink
+• ear twitch
+• tail flick
+• tiny head movement
+• small posture adjustment
+
+Every behaviour should occur randomly.
+
+Never loop in an obvious pattern.
+
+Use random timers.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BREATHING
+
+Very subtle.
+
+Chest expands.
+
+Body rises by only a few pixels.
+
+Should almost be invisible.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BLINKING
+
+Random interval:
+
+8–20 seconds.
+
+Upper eyelids move naturally.
+
+Not opacity changes.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TAIL
+
+The tail is the most expressive part.
+
+Never rotate the entire tail.
+
+Animate using multiple control points.
+
+The movement should flow naturally.
+
+Like a real relaxed cat.
+
+Slow.
+
+Elegant.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EARS
+
+Occasionally twitch.
+
+One ear.
+
+Pause.
+
+Other ear.
+
+Very small movement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LOOKING
+
+Every once in a while the cat should:
+
+look at the F1 car
+
+pause
+
+look forward
+
+pause
+
+look slightly left
+
+return
+
+Extremely slow.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+THE F1 CAR
+
+Create a premium minimalist Formula 1 silhouette.
+
+Not realistic.
+
+Not toy-like.
+
+Not colorful.
+
+Simple black vector.
+
+Thin elegant design.
+
+The car remains parked.
+
+No engine.
+
+No wheel rotation.
+
+No smoke.
+
+No unnecessary animation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RELATIONSHIP
+
+The cat and the car should feel like companions.
+
+Sometimes:
+
+The cat looks toward the parked car.
+
+The car never reacts.
+
+This tiny interaction should make the scene feel alive.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LIGHTING
+
+The scene should match the rest of the portfolio.
+
+Use:
+
+• subtle shadow
+• ambient lighting
+• gentle spotlight
+• cinematic depth
+
+Avoid:
+
+• neon
+• glow effects
+• colorful lighting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOVER
+
+Hover cat:
+
+Tiny scale (max 1.02)
+
+Eyes gently look toward cursor
+
+Soft shadow increase
+
+Nothing else.
+
+Hover car:
+
+Very small highlight.
+
+No movement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CLICK
+
+Clicking the cat should display one random speech bubble.
+
+Examples:
+
+Meow.
+
+Coffee?
+
+Still debugging...
+
+Need more caffeine ☕
+
+Deploy first.
+
+Bubble fades after approximately 2 seconds.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PERFORMANCE
+
+Everything must remain lightweight.
+
+SVG only.
+
+React + Framer Motion.
+
+Avoid unnecessary renders.
+
+Respect prefers-reduced-motion.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ARCHITECTURE
+
+Create reusable components.
+
+Suggested structure:
+
+src/components/living-scene/
+
+LivingScene.jsx
+
+Cat.jsx
+
+F1Car.jsx
+
+CatAnimations.js
+
+Import only LivingScene into App.jsx.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMPORTANT
+
+This should NOT feel like an animation.
+
+It should feel like there is a tiny living world quietly existing inside the portfolio.
+
+When someone first visits:
+
+They see the portfolio.
+
+After exploring for a few seconds they discover the cat.
+
+Then they notice the Formula 1 car.
+
+That quiet discovery is the experience I want.
+
+Do not redesign the website.
+
+Do not change existing layouts.
+
+Implement only this living scene.
+
+Run npm run build before finishing.
+
+Finally summarize:
+
+• Files created
+• Files modified
+• Animation system
+• Performance considerations
+• Build result

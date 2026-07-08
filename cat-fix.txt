@@ -1,0 +1,36 @@
+The cat companion is currently not visible.
+
+Investigate why.
+
+Check the following:
+
+1. Is CatCompanion actually rendered inside App.jsx?
+2. Is it hidden behind another element because of z-index?
+3. Is opacity accidentally set to 0?
+4. Is display:none being applied?
+5. Is the SVG rendering correctly?
+6. Is the component mounted?
+7. Is it outside the viewport?
+8. Are Tailwind classes hiding it?
+9. Is pointer-events preventing interaction?
+
+Fix the implementation.
+
+The cat should be subtly visible when the website loads.
+
+Suggested initial position:
+bottom-right corner of the viewport.
+
+It should sit quietly.
+
+Tail moves occasionally.
+
+Blinks sometimes.
+
+When scrolling to another section, it walks to a nearby resting position.
+
+Keep the implementation lightweight.
+
+Run npm run build before finishing.
+
+Summarize what was fixed.

@@ -1,0 +1,251 @@
+Refine the existing portfolio instead of redesigning it.
+
+The current foundation is good. Do not rebuild the project from scratch.
+
+Keep the current architecture, reusable components, and project structure.
+
+Your goal is to make the website feel handcrafted, premium, professional, and modern.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Remove the Formula 1 loading screen completely.
+
+The website should open immediately without any loading animation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. Remove the Resume button everywhere.
+
+Keep only:
+
+• Explore My Work
+• GitHub
+• LinkedIn
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. Update all links.
+
+GitHub:
+https://github.com/Mahi-P-25
+
+LinkedIn:
+https://www.linkedin.com/in/mahivardhan-p/
+
+Email:
+mailto:mahi.vit25@gmail.com
+
+Verify every button, icon, navbar item and footer link uses the correct URLs.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. Improve the overall color grading.
+
+The current colors feel too flat.
+
+Create a richer premium dark appearance.
+
+Inspired by:
+
+• Apple
+• Nothing
+• Linear
+• Japanese Minimalism
+
+Suggested palette:
+
+Background:
+#0B0B0C
+
+Secondary Background:
+#111113
+
+Cards:
+#17171A
+
+Borders:
+rgba(255,255,255,0.08)
+
+Primary Text:
+#F5F5F5
+
+Secondary Text:
+#A3A3A3
+
+Accent:
+#D6C6A8
+
+Use the accent sparingly.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. Improve the background.
+
+The current background feels empty.
+
+Add subtle depth using:
+
+• Soft radial gradients
+• Gentle spotlight behind content
+• Slight vignette
+• Very subtle film grain
+
+Do NOT add:
+
+✗ Particles
+✗ Stars
+✗ Neon
+✗ Animated backgrounds
+✗ Large gradients
+✗ Anything distracting
+
+The background should be felt rather than noticed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6. Improve spacing.
+
+Increase whitespace.
+
+Improve vertical rhythm.
+
+Improve section spacing.
+
+Improve card spacing.
+
+Improve button spacing.
+
+Everything should breathe more.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+7. Improve typography.
+
+Use stronger hierarchy.
+
+Better font sizing.
+
+Better line height.
+
+Better paragraph width.
+
+Improve readability.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+8. Improve cards.
+
+Cards should feel premium.
+
+Use:
+
+• Softer shadows
+• Better borders
+• Better padding
+• Better hover transitions
+
+Do not overuse glassmorphism.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+9. Keep animations minimal.
+
+Every animation should feel intentional.
+
+Remove unnecessary motion.
+
+Less is more.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+10. Improve navigation.
+
+Scrolling should feel smoother.
+
+Navigation should clearly indicate the active section.
+
+Improve hover states.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+11. Improve responsiveness.
+
+Perfect on:
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+No overflow.
+
+No layout shifts.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12. Improve accessibility.
+
+Keyboard navigation.
+
+ARIA labels.
+
+Proper semantic HTML.
+
+Good color contrast.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+13. Improve performance.
+
+Lazy load images.
+
+Optimize animations.
+
+Reduce unnecessary re-renders.
+
+Aim for an excellent Lighthouse score.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+14. Add subtle personality.
+
+Keep the website professional.
+
+Very small references to:
+
+• Formula 1
+• Cats
+• Coffee
+
+Do NOT make them the main theme.
+
+Visitors should discover them naturally.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+15. Final quality pass.
+
+Review every section as if you were a senior frontend engineer.
+
+Question every design decision.
+
+If something looks generic,
+improve it.
+
+If something feels AI-generated,
+redesign it.
+
+The final website should feel handcrafted.
+
+Do not rush.
+
+Quality over speed.
+
+After finishing:
+
+• Verify the project builds successfully.
+• Fix all errors.
+• Ensure there are no console warnings.

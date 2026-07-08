@@ -1,0 +1,65 @@
+TIMELINE FACTUAL CORRECTION
+
+This is a factual correction only.
+
+Do not redesign the website.
+
+Do not change typography.
+
+Do not change animations.
+
+Do not change spacing.
+
+Do not change colors.
+
+Do not change layout.
+
+Only update the Learning Journey timeline content.
+
+Replace the existing timeline with:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2025
+
+Started B.Tech at VIT-AP
+
+Began my journey in Electronics and Communication Engineering while exploring programming alongside my coursework.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2025
+
+Started learning programming
+
+Started with Python, then expanded into Java and web development by building small projects and learning through practice.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2026
+
+Built my first portfolio
+
+Designed and developed this portfolio to showcase my projects, learning journey, and growth as an aspiring software engineer.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Present
+
+Building projects & growing as a developer
+
+Continuously improving my skills through personal projects, exploring modern web development, and sharing my work on GitHub.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The current timeline incorrectly states that I joined VIT-AP in 2023.
+
+This is incorrect.
+
+The correct year is 2025.
+
+Keep the existing timeline design exactly the same.
+
+Only update the content.
+
+After updating, run npm run build and verify there are no errors.

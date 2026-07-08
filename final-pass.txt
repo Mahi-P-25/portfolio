@@ -1,0 +1,245 @@
+FINAL POLISH PASS
+
+Read this file completely before modifying anything.
+
+The portfolio is already built.
+
+This is NOT a redesign.
+
+The goal is to polish the existing website until it feels like a premium handcrafted portfolio.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GENERAL RULES
+
+• Keep the existing design language.
+• Keep the current layout.
+• Keep the current typography.
+• Keep existing animations unless explicitly mentioned.
+• Improve quality, not complexity.
+• Less is more.
+• Every change should feel intentional.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROFILE IMAGE
+
+Use the profile image located inside:
+
+image/profile.png
+
+Do NOT crop the face.
+
+Maintain excellent quality.
+
+Apply:
+
+• soft radial spotlight behind image
+• subtle premium shadow
+• extremely thin warm gold ring
+• gentle glow on hover
+• tiny parallax movement (desktop only)
+• very slow floating animation (2–3px)
+
+Never rotate.
+
+Never distort.
+
+No flashy effects.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FIRST SECTION
+
+Keep the current layout.
+
+Improve spacing.
+
+Improve typography hierarchy.
+
+Improve alignment.
+
+Make the first screen feel calmer and more premium.
+
+Keep GitHub and LinkedIn buttons.
+
+Keep Explore My Work button.
+
+Do not add Resume.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COLORS
+
+Keep dark mode.
+
+Improve the premium feeling using:
+
+Deep charcoal
+
+Soft graphite
+
+Warm gold accents
+
+Very subtle warm gradients
+
+No bright colors.
+
+No neon.
+
+No purple.
+
+No saturated blue.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACKGROUND
+
+Add subtle depth.
+
+Use:
+
+• soft spotlight gradients
+• gentle vignette
+• film grain texture
+• layered background
+
+No moving particles.
+
+No stars.
+
+No animated backgrounds.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BUTTONS
+
+Buttons should feel tactile.
+
+Improve:
+
+hover
+
+focus
+
+active
+
+transition timing
+
+micro shadow
+
+slight elevation
+
+Nothing exaggerated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CARDS
+
+Improve all cards.
+
+Increase premium feel.
+
+Use:
+
+slightly softer borders
+
+better spacing
+
+better hover shadow
+
+cleaner padding
+
+consistent radius
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LEARNING JOURNEY
+
+Update the timeline to reflect my actual journey.
+
+Replace existing content with:
+
+2025
+
+Started B.Tech at VIT-AP
+
+Began my journey in Electronics and Communication Engineering while exploring programming alongside my coursework.
+
+2025
+
+Started learning programming
+
+Started with Python, then expanded into Java and web development by building small projects and learning through practice.
+
+2026
+
+Built my first portfolio
+
+Designed and developed this portfolio to showcase my projects, learning journey, and growth as an aspiring software engineer.
+
+Present
+
+Building projects & growing as a developer
+
+Continuously improving my skills through personal projects, exploring modern web development, and sharing my work on GitHub.
+
+Reduce excessive vertical spacing between timeline items by approximately 20%.
+
+Keep the existing timeline design.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECTS
+
+Do not redesign.
+
+Improve spacing.
+
+Improve hover.
+
+Improve typography.
+
+Make cards feel more premium.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RESPONSIVENESS
+
+Verify:
+
+Desktop
+
+Tablet
+
+Mobile
+
+No overflow.
+
+No layout shifts.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PERFORMANCE
+
+Optimize only if necessary.
+
+Keep animations smooth.
+
+Avoid unnecessary JavaScript.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FINAL TASKS
+
+When all improvements are complete:
+
+Run:
+
+npm run build
+
+Fix every warning or error.
+
+Only stop when the project builds successfully.
+
+Finally provide a summary of every improvement made.
