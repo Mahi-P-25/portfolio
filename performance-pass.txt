@@ -1,0 +1,75 @@
+PERFORMANCE OPTIMIZATION PASS
+
+Goal:
+Do NOT redesign the website.
+Do NOT change typography, colors, spacing, or layout.
+Only optimize performance so the site feels smooth on desktop and mobile.
+
+Tasks:
+
+1. Audit all React components.
+- Prevent unnecessary re-renders.
+- Use React.memo where appropriate.
+- Memoize expensive calculations.
+- Use useMemo and useCallback only where beneficial.
+
+2. Framer Motion optimization.
+- Remove unnecessary animations.
+- Avoid animations that run forever.
+- Use whileInView instead of constantly observing.
+- Reduce spring stiffness if needed.
+- Use transform and opacity only.
+- Never animate width, height, top, left or expensive CSS properties.
+
+3. Scroll optimization.
+- Throttle or debounce scroll listeners.
+- Use requestAnimationFrame where possible.
+- Avoid updating React state every scroll tick.
+- Use IntersectionObserver instead of manual scroll calculations whenever possible.
+
+4. CSS optimization.
+- Reduce expensive blur filters.
+- Reduce heavy box-shadows.
+- Reduce multiple layered shadows.
+- Minimize backdrop-filter usage.
+- Remove unused CSS.
+
+5. Image optimization.
+- Lazy-load images.
+- Use modern formats if available.
+- Prevent layout shift.
+- Ensure profile image is optimized and not larger than necessary.
+
+6. Bundle optimization.
+- Remove unused imports.
+- Remove unused dependencies.
+- Tree-shake where possible.
+- Split large components with React.lazy if beneficial.
+
+7. Animation budget.
+- Respect prefers-reduced-motion.
+- Pause decorative animations when offscreen.
+- Stop animations when tab is inactive.
+- Avoid continuous requestAnimationFrame loops unless necessary.
+
+8. Cat animation.
+- Idle animation should run at a very low frame cost.
+- Tail, blink, and breathing should use CSS transforms only.
+- No React state updates every frame.
+- Pause when not visible.
+
+9. Lighthouse optimization.
+Target:
+Performance: 95+
+Accessibility: 100
+Best Practices: 100
+SEO: 100
+
+10. Verify.
+Run npm run build.
+Fix warnings if any.
+Do not introduce regressions.
+
+IMPORTANT:
+Maintain the exact current visual design.
+Only improve performance and smoothness.
