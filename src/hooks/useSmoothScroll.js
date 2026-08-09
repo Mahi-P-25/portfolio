@@ -11,15 +11,28 @@ export default function useSmoothScroll() {
       smoothWheel: true,
     })
 
+    let rafId
+
     function raf(time) {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
     }
 
-    requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf)
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId)
+      } else {
+        rafId = requestAnimationFrame(raf)
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility)
 
     return () => {
+      cancelAnimationFrame(rafId)
       lenis.destroy()
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [])
 }

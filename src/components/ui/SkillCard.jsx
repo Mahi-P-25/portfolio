@@ -1,4 +1,6 @@
-export default function SkillCard({ name, index }) {
+import { memo } from "react"
+
+function SkillCard({ name, index }) {
   return (
     <div
       className="group relative px-6 py-5 rounded-xl border border-border/80 bg-card transition-all duration-500 hover:border-accent/25 hover:bg-card/60 hover:-translate-y-[3px] hover:shadow-[0_8px_30px_-12px_rgba(214,198,168,0.08)]"
@@ -10,3 +12,5 @@ export default function SkillCard({ name, index }) {
     </div>
   )
 }
+
+export default memo(SkillCard)

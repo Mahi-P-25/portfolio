@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState, memo } from "react"
 import { twMerge } from "tailwind-merge"
 
 const sections = [
@@ -9,26 +9,48 @@ const sections = [
   { id: "contact", label: "Contact" },
 ]
 
-export default function Navbar() {
+function Navbar() {
   const [active, setActive] = useState("")
   const [scrolled, setScrolled] = useState(false)
+  const ticking = useRef(false)
 
   useEffect(() => {
-    const handleScroll = () => {
+    const onScroll = () => {
       setScrolled(window.scrollY > 100)
-      const offsets = sections.map((s) => {
-        const el = document.getElementById(s.id)
-        return el ? { id: s.id, top: el.offsetTop - 200 } : null
-      })
-      const current = offsets
-        .filter(Boolean)
-        .reverse()
-        .find((o) => window.scrollY >= o.top)
-      if (current) setActive(current.id)
+    }
+
+    const handleScroll = () => {
+      if (!ticking.current) {
+        requestAnimationFrame(() => {
+          onScroll()
+          ticking.current = false
+        })
+        ticking.current = true
+      }
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id)
+          }
+        }
+      },
+      { rootMargin: "-200px 0px -50% 0px" }
+    )
+
+    for (const s of sections) {
+      const el = document.getElementById(s.id)
+      if (el) observer.observe(el)
+    }
+
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -74,3 +96,5 @@ export default function Navbar() {
     </nav>
   )
 }
+
+export default memo(Navbar)

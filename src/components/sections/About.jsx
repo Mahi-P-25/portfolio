@@ -1,9 +1,9 @@
+import { memo } from "react"
 import { profile } from "../../data/profile"
 import SectionHeading from "../ui/SectionHeading"
 import Reveal from "../ui/Reveal"
 
-
-export default function About() {
+function About() {
   return (
     <section id="about" className="py-section-mobile md:py-section relative">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -52,3 +52,5 @@ export default function About() {
     </section>
   )
 }
+
+export default memo(About)

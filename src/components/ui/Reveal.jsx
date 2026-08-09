@@ -1,5 +1,7 @@
 import { motion } from "framer-motion"
 
+import { useMemo } from "react"
+
 export default function Reveal({
   children,
   className,
@@ -9,7 +11,7 @@ export default function Reveal({
   distance = 24,
   once = true,
 }) {
-  const variants = {
+  const variants = useMemo(() => ({
     hidden: {
       opacity: 0,
       y: direction === "up" ? distance : direction === "down" ? -distance : 0,
@@ -25,7 +27,7 @@ export default function Reveal({
         ease: [0.45, 0.05, 0.2, 1],
       },
     },
-  }
+  }), [direction, distance, duration, delay])
 
   return (
     <motion.div

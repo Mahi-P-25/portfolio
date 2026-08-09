@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { profile } from "../../data/profile"
 import ProfileImage from "../ui/ProfileImage"
@@ -20,7 +21,7 @@ function LinkedinIcon({ size = 16 }) {
   )
 }
 
-export default function Hero() {
+function Hero() {
   return (
     <section
       id="hero"
@@ -94,3 +95,5 @@ export default function Hero() {
     </section>
   )
 }
+
+export default memo(Hero)

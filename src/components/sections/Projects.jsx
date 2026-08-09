@@ -1,9 +1,10 @@
+import { memo } from "react"
 import { projects } from "../../data/projects"
 import SectionHeading from "../ui/SectionHeading"
 import ProjectCard from "../ui/ProjectCard"
 import Reveal from "../ui/Reveal"
 
-export default function Projects() {
+function Projects() {
   return (
     <section id="projects" className="py-section-mobile md:py-section">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -34,3 +35,5 @@ export default function Projects() {
     </section>
   )
 }
+
+export default memo(Projects)

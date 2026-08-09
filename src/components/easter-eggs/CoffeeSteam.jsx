@@ -2,32 +2,38 @@ import { useEffect, useRef } from "react"
 
 export default function CoffeeSteam() {
   const svgRef = useRef(null)
+  const paused = useRef(false)
 
   useEffect(() => {
-    const paths = svgRef.current?.querySelectorAll("path")
-    if (!paths) return
-    let frame
-    let time = 0
+    const el = svgRef.current
+    if (!el) return
 
-    const animate = () => {
-      time += 0.015
-      paths.forEach((path, i) => {
-        const offset = Math.sin(time + i * 1.5) * 1.2
-        path.setAttribute(
-          "d",
-          `M${8 + i * 6} 20Q${8 + i * 6 + offset} 14,${8 + i * 6} 8Q${8 + i * 6 - offset} 2,${8 + i * 6} -2`
-        )
-      })
-      frame = requestAnimationFrame(animate)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        paused.current = !entry.isIntersecting
+        el.classList.toggle("paused", !entry.isIntersecting)
+      },
+      { threshold: 0 }
+    )
+    observer.observe(el)
+
+    const onVisibility = () => {
+      el.classList.toggle("paused", document.hidden)
+      paused.current = document.hidden
     }
+    document.addEventListener("visibilitychange", onVisibility)
 
-    const timeout = setTimeout(() => {
-      frame = requestAnimationFrame(animate)
-    }, 2000)
+    const mm = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onMotion = () => {
+      el.classList.toggle("reduce-motion", mm.matches)
+    }
+    mm.addEventListener("change", onMotion)
+    onMotion()
 
     return () => {
-      clearTimeout(timeout)
-      cancelAnimationFrame(frame)
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", onVisibility)
+      mm.removeEventListener("change", onMotion)
     }
   }, [])
 
@@ -38,32 +44,32 @@ export default function CoffeeSteam() {
       height="24"
       viewBox="0 0 32 24"
       fill="none"
-      className="text-accent/30"
+      className="text-accent/30 steam-animated"
       aria-hidden="true"
     >
       <path
-        d="M8 20Q8 14 8 8Q8 2 8 -2"
+        d="M8 22Q8 14 8 8"
         stroke="currentColor"
         strokeWidth="1.2"
         strokeLinecap="round"
         fill="none"
-        opacity="0.6"
+        className="steam-path"
       />
       <path
-        d="M14 20Q14 14 14 8Q14 2 14 -2"
+        d="M16 22Q16 14 16 8"
         stroke="currentColor"
         strokeWidth="1.2"
         strokeLinecap="round"
         fill="none"
-        opacity="0.4"
+        className="steam-path steam-path-2"
       />
       <path
-        d="M20 20Q20 14 20 8Q20 2 20 -2"
+        d="M24 22Q24 14 24 8"
         stroke="currentColor"
         strokeWidth="1.2"
         strokeLinecap="round"
         fill="none"
-        opacity="0.3"
+        className="steam-path steam-path-3"
       />
     </svg>
   )

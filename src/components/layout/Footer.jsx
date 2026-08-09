@@ -25,7 +25,9 @@ function MailIcon({ size = 18 }) {
   )
 }
 
-export default function Footer() {
+import { memo } from "react"
+
+function Footer() {
   return (
     <footer className="border-t border-border/60 mt-40" role="contentinfo">
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 flex flex-col items-center gap-10">
@@ -63,3 +65,5 @@ export default function Footer() {
     </footer>
   )
 }
+
+export default memo(Footer)

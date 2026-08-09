@@ -1,3 +1,4 @@
+import { memo } from "react"
 import SectionHeading from "../ui/SectionHeading"
 import Reveal from "../ui/Reveal"
 
@@ -28,7 +29,7 @@ const milestones = [
   },
 ]
 
-export default function LearningJourney() {
+function LearningJourney() {
   return (
     <section id="learning" className="py-section-mobile md:py-section">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -66,3 +67,5 @@ export default function LearningJourney() {
     </section>
   )
 }
+
+export default memo(LearningJourney)

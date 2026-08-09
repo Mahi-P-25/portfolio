@@ -1,3 +1,4 @@
+import { memo } from "react"
 import SectionHeading from "../ui/SectionHeading"
 import Reveal from "../ui/Reveal"
 
@@ -7,7 +8,7 @@ const focusItems = [
   "Learning through consistent practice",
 ]
 
-export default function CurrentFocus() {
+function CurrentFocus() {
   return (
     <section id="focus" className="py-section-mobile md:py-section">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -31,3 +32,5 @@ export default function CurrentFocus() {
     </section>
   )
 }
+
+export default memo(CurrentFocus)

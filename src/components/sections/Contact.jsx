@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { Mail } from "lucide-react"
 import { profile } from "../../data/profile"
 import SectionHeading from "../ui/SectionHeading"
@@ -21,7 +22,7 @@ function LinkedinIcon({ size = 18 }) {
   )
 }
 
-export default function Contact() {
+function Contact() {
   return (
     <section id="contact" className="py-section-mobile md:py-section relative">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -83,3 +84,5 @@ export default function Contact() {
     </section>
   )
 }
+
+export default memo(Contact)

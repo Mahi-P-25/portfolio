@@ -1,6 +1,7 @@
+import { memo } from "react"
 import { twMerge } from "tailwind-merge"
 
-export default function SectionHeading({ number, title, className }) {
+function SectionHeading({ number, title, className }) {
   return (
     <div className={twMerge("mb-16 md:mb-20", className)}>
       <span className="font-body text-xs tracking-[0.2em] text-muted uppercase block mb-3">
@@ -12,3 +13,5 @@ export default function SectionHeading({ number, title, className }) {
     </div>
   )
 }
+
+export default memo(SectionHeading)

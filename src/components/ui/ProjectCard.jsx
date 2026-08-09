@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { motion } from "framer-motion"
 
 const statusColors = {
@@ -6,7 +7,7 @@ const statusColors = {
   "Coming Soon": "text-muted bg-card border-border",
 }
 
-export default function ProjectCard({ project, index }) {
+function ProjectCard({ project, index }) {
   const statusClass =
     statusColors[project.status] || statusColors["Coming Soon"]
 
@@ -68,3 +69,5 @@ export default function ProjectCard({ project, index }) {
     </motion.div>
   )
 }
+
+export default memo(ProjectCard)
