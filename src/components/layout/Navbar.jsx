@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, memo } from "react"
 import { twMerge } from "tailwind-merge"
+import { Menu, X } from "lucide-react"
 
 const sections = [
   { id: "about", label: "About" },
@@ -12,7 +13,10 @@ const sections = [
 function Navbar() {
   const [active, setActive] = useState("")
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const ticking = useRef(false)
+  const menuButtonRef = useRef(null)
+  const firstLinkRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,11 +57,44 @@ function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [menuOpen])
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)")
+    const onChange = (e) => {
+      if (e.matches) setMenuOpen(false)
+    }
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
+
+  useEffect(() => {
+    if (menuOpen) firstLinkRef.current?.focus()
+  }, [menuOpen])
+
   return (
     <nav
       className={twMerge(
         "fixed top-0 left-0 right-0 z-40 transition-all duration-700",
-        scrolled
+        scrolled || menuOpen
           ? "bg-bg/85 backdrop-blur-2xl border-b border-border/60"
           : "bg-transparent"
       )}
@@ -80,6 +117,55 @@ function Navbar() {
               aria-current={active === s.id ? "true" : undefined}
               className={twMerge(
                 "relative font-body text-xs tracking-[0.15em] uppercase transition-all duration-500 py-1",
+                active === s.id
+                  ? "text-foreground"
+                  : "text-muted hover:text-foreground"
+              )}
+            >
+              {s.label}
+              {active === s.id && (
+                <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent" />
+              )}
+            </a>
+          ))}
+        </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2.5 flex items-center justify-center text-foreground hover:text-accent transition-colors duration-500"
+        >
+          {menuOpen ? (
+            <X size={24} aria-hidden="true" />
+          ) : (
+            <Menu size={24} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+      <div
+        id="mobile-nav"
+        role="list"
+        className={twMerge(
+          "md:hidden overflow-hidden transition-all duration-500",
+          menuOpen
+            ? "max-h-80 opacity-100"
+            : "max-h-0 opacity-0 invisible pointer-events-none"
+        )}
+      >
+        <div className="px-6 pt-1 pb-4">
+          {sections.map((s, i) => (
+            <a
+              key={s.id}
+              ref={i === 0 ? firstLinkRef : undefined}
+              href={`#${s.id}`}
+              role="listitem"
+              aria-current={active === s.id ? "true" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className={twMerge(
+                "relative block font-body text-sm uppercase tracking-[0.15em] transition-all duration-500 py-4",
                 active === s.id
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
