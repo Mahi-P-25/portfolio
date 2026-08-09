@@ -21,10 +21,27 @@ function ProjectCard({ project, index }) {
     >
       <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card p-8 md:p-10 transition-all duration-500 hover:border-accent/20 hover:bg-card/60 hover:-translate-y-[4px] hover:shadow-[0_12px_48px_-16px_rgba(214,198,168,0.1)]">
         <div className="flex flex-col gap-6">
+          {project.featuredImage && (
+            <img
+              src={project.featuredImage}
+              alt={`${project.title} preview`}
+              loading="lazy"
+              className="w-full aspect-video object-cover rounded-xl border border-border/80"
+            />
+          )}
           <div className="flex items-center justify-between">
-            <div className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-all duration-300">
-              <div className="w-4 h-4 rounded-full bg-accent/60 group-hover:bg-accent/80 transition-all duration-300" />
-            </div>
+            {project.logo ? (
+              <img
+                src={project.logo}
+                alt={`${project.title} logo`}
+                loading="lazy"
+                className="w-16 h-16 md:w-20 md:h-20 object-contain"
+              />
+            ) : (
+              <div className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-all duration-300">
+                <div className="w-4 h-4 rounded-full bg-accent/60 group-hover:bg-accent/80 transition-all duration-300" />
+              </div>
+            )}
             {project.status && (
               <span
                 className={`px-3 py-1 text-xs font-medium rounded-full border ${statusClass}`}

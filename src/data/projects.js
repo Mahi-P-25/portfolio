@@ -8,6 +8,7 @@ export const projects = [
     status: "In Development",
     featured: true,
     featuredImage: null,
+    logo: "/images/apex-logo.png",
   },
   {
     title: "Nova",
@@ -17,6 +18,7 @@ export const projects = [
     github: null,
     status: "In Development",
     featuredImage: null,
+    logo: "/images/nova-logo.png",
   },
   {
     title: "Portfolio Website",
