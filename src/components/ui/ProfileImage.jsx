@@ -81,7 +81,7 @@ function ProfileImage() {
           <div className="absolute -top-4 left-0 hidden lg:flex items-center gap-2 select-none">
             <span className="w-1.5 h-px bg-accent/40" />
             <span className="font-body text-[8px] tracking-[0.26em] uppercase text-muted/50">
-              Ident // M.Vardhan
+              Ident // Mahi
             </span>
           </div>
           <svg
@@ -104,14 +104,14 @@ function ProfileImage() {
                 cx="50"
                 cy="50"
                 r="49.5"
-                stroke="rgba(190, 38, 44, 0.32)"
+                stroke="rgba(214, 198, 168, 0.30)"
                 strokeWidth="0.45"
                 strokeLinecap="round"
                 strokeDasharray="14 297"
                 transform="rotate(-112 50 50)"
               />
             </svg>
-            <span className="orbit-beacon absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent shadow-[0_0_8px_rgba(190,38,44,0.6)]" />
+            <span className="orbit-beacon absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent shadow-[0_0_8px_rgba(214,198,168,0.55)]" />
           </div>
           <span className="targeting-corner absolute left-0 top-0 w-2.5 h-2.5 border-l border-t border-accent/25" />
           <span className="targeting-corner absolute right-0 top-0 w-2.5 h-2.5 border-r border-t border-accent/25" />
@@ -126,7 +126,7 @@ function ProfileImage() {
             <div className="absolute -top-[1px] -left-[1px] -right-[1px] h-[40%] rounded-full bg-gradient-to-br from-white/[0.04] to-transparent" />
           </div>
 
-          <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden bg-accent/5 shadow-[0_0_25px_-8px_rgba(190,38,44,0.15)]">
+          <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden bg-accent/5 shadow-[0_0_25px_-8px_rgba(214,198,168,0.12)]">
             <picture>
               <source srcSet="/images/profile.webp" type="image/webp" />
               <img

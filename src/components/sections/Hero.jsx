@@ -117,7 +117,7 @@ function Hero() {
       >
         <div className="max-w-6xl mx-auto px-10 flex items-center gap-3">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ion/15" />
-          <span className="sys-dot w-[3px] h-[3px] rounded-full bg-accent/80 shadow-[0_0_6px_rgba(190,38,44,0.55)]" />
+          <span className="sys-dot w-[3px] h-[3px] rounded-full bg-accent/80 shadow-[0_0_6px_rgba(214,198,168,0.5)]" />
           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-muted/60 select-none">
             System // Online
           </span>
@@ -146,9 +146,6 @@ function Hero() {
 
           <div className="md:col-span-3 space-y-8 md:space-y-9 text-center md:text-left">
             <motion.div variants={variants.item}>
-              <p aria-hidden="true" className="hidden lg:block font-body text-[9px] tracking-[0.32em] uppercase text-muted/40 select-none mb-4">
-                Personnel // MV-01
-              </p>
               <p className="font-body text-[11px] md:text-xs tracking-[0.35em] uppercase text-muted select-none">
                 Developer <span className="text-accent/60" aria-hidden="true">·</span> Engineer{" "}
                 <span className="text-accent/60" aria-hidden="true">·</span> Builder
@@ -193,7 +190,7 @@ function Hero() {
                 href="#projects"
                 variant="primary"
                 size="md"
-                className="group border-accent/25 hover:border-accent/40 shadow-[0_10px_34px_-12px_rgba(190,38,44,0.28)] hover:shadow-[0_14px_44px_-12px_rgba(190,38,44,0.45)]"
+                className="group border-accent/25 hover:border-accent/40 shadow-[0_10px_34px_-12px_rgba(214,198,168,0.25)] hover:shadow-[0_14px_44px_-12px_rgba(214,198,168,0.4)]"
               >
                 Explore My Work
                 <span className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -208,7 +205,7 @@ function Hero() {
                 variant="secondary"
                 size="md"
                 aria-label="Visit GitHub profile"
-                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(195,52,58,0.32)]"
+                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(220,207,184,0.32)]"
               >
                 <GithubIcon size={16} aria-hidden="true" />
                 GitHub
@@ -221,7 +218,7 @@ function Hero() {
                 variant="secondary"
                 size="md"
                 aria-label="Visit LinkedIn profile"
-                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(195,52,58,0.32)]"
+                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(220,207,184,0.32)]"
               >
                 <LinkedinIcon size={16} aria-hidden="true" />
                 LinkedIn

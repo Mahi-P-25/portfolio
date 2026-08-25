@@ -53,7 +53,7 @@ const DEEP_EXTRAS = (() => {
 // Deterministic tint assignment. Uses a SEPARATE seeded stream so decorative
 // values never shift the positional sequence — the star layout stays stable.
 function pickTint(t) {
-  if (t < 0.06) return "#C96A6E"
+  if (t < 0.06) return "#D5C9B4"
   if (t < 0.14) return "#B9BCC2"
   return "#F2F3F5"
 }
