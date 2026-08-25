@@ -7,8 +7,8 @@ export default function Reveal({
   className,
   delay = 0,
   direction = "up",
-  duration = 0.8,
-  distance = 24,
+  duration = 0.75,
+  distance = 22,
   once = true,
 }) {
   const variants = useMemo(() => ({
@@ -24,7 +24,7 @@ export default function Reveal({
       transition: {
         duration,
         delay,
-        ease: [0.45, 0.05, 0.2, 1],
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   }), [direction, distance, duration, delay])

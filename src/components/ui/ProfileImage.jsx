@@ -73,10 +73,31 @@ function ProfileImage() {
         }}
         className="relative"
       >
-        <div className="relative">
-          <div className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/50 via-accent/25 to-accent/10" />
+      <div className="relative">
+        <div className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/50 via-accent/25 to-ion/20" />
 
-          <div className="absolute -inset-5 rounded-full bg-black/40 blur-md -z-10" />
+        {/* Orbital trajectory: hairline dashed path with a slow satellite */}
+        <div aria-hidden="true" className="absolute -inset-7 pointer-events-none">
+          <svg
+            className="orbit-ring absolute inset-0 w-full h-full"
+            viewBox="0 0 100 100"
+            fill="none"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="49.5"
+              stroke="rgba(214, 198, 168, 0.16)"
+              strokeWidth="0.25"
+              strokeDasharray="0.5 2.5"
+            />
+          </svg>
+          <div className="orbit-satellite absolute inset-0">
+            <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent/80 shadow-[0_0_6px_rgba(214,198,168,0.6)]" />
+          </div>
+        </div>
+
+        <div className="absolute -inset-5 rounded-full bg-black/40 blur-md -z-10" />
 
           <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-10">
             <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/[0.06] to-transparent" />

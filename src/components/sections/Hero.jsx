@@ -1,9 +1,9 @@
 import { memo } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import { profile } from "../../data/profile"
 import ProfileImage from "../ui/ProfileImage"
 import Button from "../ui/Button"
-import Reveal from "../ui/Reveal"
 
 function GithubIcon({ size = 16 }) {
   return (
@@ -21,77 +21,194 @@ function LinkedinIcon({ size = 16 }) {
   )
 }
 
+const EASE_OUT = [0.22, 1, 0.36, 1]
+
+function buildVariants(reduce) {
+  if (reduce) {
+    return {
+      container: { hidden: {}, visible: {} },
+      media: {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.4 } },
+      },
+      item: {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.4 } },
+      },
+      title: {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.4 } },
+      },
+      atmosphere: {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.6, delay: 0.3 } },
+      },
+    }
+  }
+
+  return {
+    // Complete reveal lands in roughly 1.5s; CTAs arrive last.
+    container: {
+      hidden: {},
+      visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+    },
+    media: {
+      hidden: { opacity: 0, y: 14, scale: 0.97 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.9, ease: EASE_OUT },
+      },
+    },
+    item: {
+      hidden: { opacity: 0, y: 16 },
+      visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT } },
+    },
+    title: {
+      hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
+      visible: {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transition: { duration: 0.9, ease: EASE_OUT },
+      },
+    },
+    atmosphere: {
+      hidden: { opacity: 0 },
+      visible: { opacity: 1, transition: { duration: 1.2, delay: 1.2 } },
+    },
+  }
+}
+
 function Hero() {
+  const reduce = useReducedMotion()
+  const variants = buildVariants(reduce)
+
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center pt-24 md:pt-32 pb-16 md:pb-24"
+      className="relative min-h-screen flex items-center pt-28 md:pt-32 pb-28 md:pb-32"
     >
+      {/* Horizon light: subconscious threshold into the next section */}
+      <motion.div
+        aria-hidden="true"
+        variants={variants.atmosphere}
+        initial="hidden"
+        animate="visible"
+        className="pointer-events-none absolute bottom-0 inset-x-0"
+      >
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
+        <div className="absolute bottom-[-1px] inset-x-0 h-16 bg-gradient-to-t from-[rgba(88,166,255,0.04)] to-transparent" />
+      </motion.div>
+
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
-        <div className="grid md:grid-cols-5 gap-12 md:gap-20 items-center">
-          <Reveal className="md:col-span-2" delay={0.1}>
+        <motion.div
+          variants={variants.container}
+          initial="hidden"
+          animate="visible"
+          className="grid md:grid-cols-5 gap-12 md:gap-20 items-center"
+        >
+          <motion.div
+            variants={variants.media}
+            className="md:col-span-2 justify-self-center md:justify-self-start"
+          >
             <ProfileImage />
-          </Reveal>
+          </motion.div>
 
           <div className="md:col-span-3 space-y-8 md:space-y-9 text-center md:text-left">
-            <Reveal delay={0.2}>
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-foreground">
-                {profile.name}
-              </h1>
-            </Reveal>
+            <motion.p
+              variants={variants.item}
+              className="font-body text-[11px] md:text-xs tracking-[0.35em] uppercase text-muted select-none"
+            >
+              Developer <span className="text-accent/60" aria-hidden="true">·</span> Engineer{" "}
+              <span className="text-accent/60" aria-hidden="true">·</span> Builder
+            </motion.p>
 
-            <Reveal delay={0.3}>
-              <p className="font-body text-sm md:text-base leading-relaxed text-accent/80 max-w-prose mx-auto md:mx-0 tracking-wide">
-                {profile.role}
-              </p>
-            </Reveal>
+            <motion.h1
+              variants={variants.title}
+              className="hero-title font-heading text-5xl sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.02] tracking-tight"
+            >
+              {profile.name}
+            </motion.h1>
 
-            <Reveal delay={0.4}>
-              <p className="font-body text-base md:text-lg leading-relaxed text-muted max-w-[60ch] mx-auto md:mx-0">
-                Building software through curiosity, consistency, and real-world projects.
-              </p>
-            </Reveal>
+            <motion.p
+              variants={variants.item}
+              className="font-body text-sm md:text-base leading-relaxed text-accent/80 max-w-prose mx-auto md:mx-0 tracking-wide"
+            >
+              {profile.role}
+            </motion.p>
 
-            <Reveal delay={0.5}>
-              <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-8" role="group" aria-label="Call to action">
-                <Button
-                  as="a"
-                  href="#projects"
-                  variant="primary"
-                  size="md"
-                >
-                  Explore My Work
+            <motion.p
+              variants={variants.item}
+              className="font-body text-base md:text-lg leading-relaxed text-muted max-w-[60ch] mx-auto md:mx-0"
+            >
+              Building software through curiosity, consistency, and real-world projects.
+            </motion.p>
+
+            <motion.div
+              variants={variants.item}
+              className="flex flex-wrap gap-4 justify-center md:justify-start pt-8"
+              role="group"
+              aria-label="Call to action"
+            >
+              <Button
+                as="a"
+                href="#projects"
+                variant="primary"
+                size="md"
+                className="group border-accent/20 hover:border-accent/30 shadow-[0_10px_34px_-12px_rgba(214,198,168,0.25)] hover:shadow-[0_14px_44px_-12px_rgba(214,198,168,0.4)]"
+              >
+                Explore My Work
+                <span className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={16} aria-hidden="true" />
-                </Button>
-                <Button
-                  as="a"
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                  size="md"
-                  aria-label="Visit GitHub profile"
-                >
-                  <GithubIcon size={16} aria-hidden="true" />
-                  GitHub
-                </Button>
-                <Button
-                  as="a"
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                  size="md"
-                  aria-label="Visit LinkedIn profile"
-                >
-                  <LinkedinIcon size={16} aria-hidden="true" />
-                  LinkedIn
-                </Button>
-              </div>
-            </Reveal>
+                </span>
+              </Button>
+              <Button
+                as="a"
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="md"
+                aria-label="Visit GitHub profile"
+                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
+              >
+                <GithubIcon size={16} aria-hidden="true" />
+                GitHub
+              </Button>
+              <Button
+                as="a"
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="md"
+                aria-label="Visit LinkedIn profile"
+                className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
+              >
+                <LinkedinIcon size={16} aria-hidden="true" />
+                LinkedIn
+              </Button>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
+
+      {/* Scroll cue */}
+      <motion.a
+        variants={variants.atmosphere}
+        initial="hidden"
+        animate="visible"
+        href="#about"
+        aria-label="Scroll to about section"
+        className="group absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-muted hover:text-foreground transition-colors duration-500"
+      >
+        <span className="font-body text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+        <span aria-hidden="true" className="relative block w-px h-10 overflow-hidden bg-foreground/10">
+          <span className="scroll-glint absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-transparent via-ion/70 to-transparent" />
+        </span>
+      </motion.a>
     </section>
   )
 }

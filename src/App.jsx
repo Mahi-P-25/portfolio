@@ -8,6 +8,9 @@ import CurrentFocus from "./components/sections/CurrentFocus"
 import Projects from "./components/sections/Projects"
 import LearningJourney from "./components/sections/LearningJourney"
 import Contact from "./components/sections/Contact"
+import Starfield from "./components/ui/Starfield"
+import EnergyCursor from "./components/ui/EnergyCursor"
+import SectionDivider from "./components/ui/SectionDivider"
 import useSmoothScroll from "./hooks/useSmoothScroll"
 
 function App() {
@@ -31,18 +34,25 @@ function App() {
         <meta property="og:image" content="/images/profile.png" />
       </Helmet>
 
-      <div className="min-h-screen bg-bg">
+      <div className="min-h-screen bg-bg isolate">
+        <Starfield />
         <Navbar />
         <main>
           <Hero />
           <About />
+          <SectionDivider />
           <Skills />
+          <SectionDivider />
           <CurrentFocus />
+          <SectionDivider />
           <Projects />
+          <SectionDivider />
           <LearningJourney />
+          <SectionDivider />
           <Contact />
         </main>
         <Footer />
+        <EnergyCursor />
       </div>
     </HelmetProvider>
   )

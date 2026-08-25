@@ -25,19 +25,19 @@ function LinkedinIcon({ size = 18 }) {
 function Contact() {
   return (
     <section id="contact" className="py-section-mobile md:py-section relative">
-      <div className="max-w-6xl mx-auto px-6 md:px-10">
+      <div className="max-w-2xl mx-auto px-6 md:px-10 text-center">
         <Reveal>
-          <SectionHeading number={6} title="Contact" />
+          <SectionHeading number={6} title="Contact" className="flex flex-col items-center" />
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="font-body text-base md:text-lg text-muted leading-relaxed max-w-prose mb-16">
+          <p className="font-body text-base md:text-lg text-muted leading-relaxed max-w-prose mx-auto mb-16">
             I'm always open to connecting with fellow developers, mentors, and
             anyone who shares similar interests. Feel free to reach out.
           </p>
         </Reveal>
 
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           <Reveal delay={0.2}>
             <Button
               as="a"

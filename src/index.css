@@ -4,13 +4,15 @@
   --font-heading: "Playfair Display", serif;
   --font-body: "Inter", sans-serif;
 
-  --color-bg: #0B0B0C;
-  --color-surface: #111113;
-  --color-card: #17171A;
-  --color-foreground: #F5F5F5;
-  --color-muted: #A3A3A3;
+  /* Deep-space palette */
+  --color-bg: #06070A;
+  --color-surface: #0C0E14;
+  --color-card: #12151F;
+  --color-foreground: #F0F2F8;
+  --color-muted: #8B93A7;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-accent: #D6C6A8;
+  --color-ion: #58A6FF;
 
   --spacing-section: 10rem;
   --spacing-section-mobile: 6rem;
@@ -63,11 +65,11 @@
     pointer-events: none;
     z-index: 0;
     background:
-      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(214, 198, 168, 0.12), transparent),
-      radial-gradient(ellipse 50% 35% at 75% 15%, rgba(214, 198, 168, 0.06), transparent),
-      radial-gradient(ellipse 35% 25% at 25% 45%, rgba(214, 198, 168, 0.03), transparent),
-      radial-gradient(ellipse 70% 60% at 50% 95%, rgba(0, 0, 0, 0.6), transparent),
-      radial-gradient(ellipse 100% 50% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.3) 100%);
+      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(214, 198, 168, 0.10), transparent),
+      radial-gradient(ellipse 55% 40% at 82% 8%, rgba(88, 166, 255, 0.045), transparent),
+      radial-gradient(ellipse 60% 45% at 8% 30%, rgba(46, 52, 105, 0.14), transparent),
+      radial-gradient(ellipse 70% 50% at 85% 90%, rgba(17, 24, 54, 0.28), transparent),
+      radial-gradient(ellipse 100% 50% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.35) 100%);
   }
 
   body::after {
@@ -154,5 +156,187 @@
   .cat-animated .tail-group,
   .steam-animated * {
     animation: none !important;
+  }
+}
+
+/* ---------- Cosmic visual system (Phase 1) ---------- */
+
+/* Starfield drift: GPU-friendly transform loop, distance set per layer via custom props */
+@keyframes starDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--drift-x, 10px), var(--drift-y, -6px), 0); }
+}
+
+.star-layer {
+  animation: starDrift var(--drift-duration, 200s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.star-layer--twinkle {
+  animation:
+    starDrift var(--drift-duration, 150s) ease-in-out infinite,
+    starTwinkle 14s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+/* Custom energy cursor: hide native cursor only on precise pointers, opt-in via class */
+@media (hover: hover) and (pointer: fine) {
+  html.has-energy-cursor,
+  html.has-energy-cursor * {
+    cursor: none !important;
+  }
+}
+
+.energy-cursor-blade {
+  background: linear-gradient(
+    to bottom,
+    rgba(88, 166, 255, 0) 0%,
+    rgba(88, 166, 255, 0.35) 35%,
+    rgba(190, 227, 255, 0.75) 100%
+  );
+  box-shadow: 0 0 8px rgba(88, 166, 255, 0.25);
+}
+
+/* Interactive hover: trail shifts from ion blue to champagne gold */
+.energy-cursor-blade--gold {
+  background: linear-gradient(
+    to bottom,
+    rgba(214, 198, 168, 0) 0%,
+    rgba(214, 198, 168, 0.35) 35%,
+    rgba(240, 230, 205, 0.8) 100%
+  );
+  box-shadow: 0 0 8px rgba(214, 198, 168, 0.3);
+}
+
+.energy-cursor-core {
+  background: radial-gradient(circle at center, #F4FAFF 0%, #9ECDFF 55%, rgba(88, 166, 255, 0.4) 100%);
+  box-shadow:
+    0 0 6px rgba(160, 205, 255, 0.55),
+    0 0 14px rgba(88, 166, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-layer,
+  .star-layer--twinkle {
+    animation: none;
+  }
+}
+
+/* ---------- Phase 2: cinematic navbar + hero ---------- */
+
+/* Nav links gain a faint ion halo on hover (color transition comes from Tailwind classes) */
+.nav-link:hover {
+  text-shadow: 0 0 16px rgba(88, 166, 255, 0.35);
+}
+
+/* Active nav indicator: tiny illuminated gold beacon */
+.nav-beacon {
+  box-shadow:
+    0 0 6px rgba(214, 198, 168, 0.6),
+    0 0 14px rgba(214, 198, 168, 0.25);
+  animation: navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes navBeacon {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Hero name: cinematic light-from-above luminance falloff */
+.hero-title {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F2F8 42%, rgba(240, 242, 248, 0.78) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title {
+    background: none;
+    color: var(--color-foreground);
+  }
+}
+
+/* Profile image orbital system */
+.orbit-ring {
+  animation: orbitSpin 160s linear infinite reverse;
+}
+
+.orbit-satellite {
+  animation: orbitSpin 44s linear infinite;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scroll cue: single glint descending a thin track */
+.scroll-glint {
+  animation: scrollGlint 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scrollGlint {
+  0% { transform: translateY(-120%); }
+  60%, 100% { transform: translateY(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-beacon,
+  .orbit-ring,
+  .orbit-satellite {
+    animation: none !important;
+  }
+
+  .scroll-glint {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+/* ---------- Phase 3: section cohesion ---------- */
+
+/* Skill module: faint champagne energy edge along the top border on hover */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(90deg, transparent, rgba(214, 198, 168, 0.35), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+/* Milestone nodes: quiet beacon glow */
+.milestone-node {
+  box-shadow:
+    0 0 6px rgba(214, 198, 168, 0.45),
+    0 0 14px rgba(214, 198, 168, 0.18);
+}
+
+/* Learning trajectory: a single slow pulse travelling down the line */
+.journey-glint {
+  animation: journeyGlint 9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes journeyGlint {
+  0% { top: -2.5rem; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: calc(100% + 2rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-glint {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

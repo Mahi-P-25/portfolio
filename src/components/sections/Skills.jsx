@@ -12,13 +12,11 @@ function Skills() {
           <SectionHeading number={2} title="Skills" />
         </Reveal>
 
-        <Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-5">
-            {skills.map((skill, i) => (
-              <SkillCard key={skill.name} name={skill.name} index={i} />
-            ))}
-          </div>
-        </Reveal>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-5">
+          {skills.map((skill, i) => (
+            <SkillCard key={skill.name} name={skill.name} category={skill.category} index={i} />
+          ))}
+        </div>
 
         <Reveal delay={0.2}>
           <p className="font-body text-sm text-muted mt-10 tracking-wide">

@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { profile } from "../../data/profile"
 
 function GithubIcon({ size = 18 }) {
@@ -25,12 +26,16 @@ function MailIcon({ size = 18 }) {
   )
 }
 
-import { memo } from "react"
-
 function Footer() {
   return (
-    <footer className="border-t border-border/60 mt-40" role="contentinfo">
-      <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 flex flex-col items-center gap-10">
+    <footer className="mt-40" role="contentinfo">
+      <div aria-hidden="true" className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-border/70 to-transparent" />
+      </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 flex flex-col items-center gap-8">
+        <span className="font-heading text-sm text-muted/50 tracking-tight select-none" aria-hidden="true">
+          MV<span className="text-accent/40">.</span>
+        </span>
         <p className="font-body text-sm text-muted/80 text-center leading-relaxed max-w-md tracking-wide">
           Designed and built with care by {profile.name}.
         </p>

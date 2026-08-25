@@ -27,7 +27,9 @@ function Projects() {
         ) : (
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {projects.map((project, i) => (
-              <ProjectCard key={project.title} project={project} index={i} />
+              <div key={project.title} className={project.featured ? "md:col-span-2" : ""}>
+                <ProjectCard project={project} index={i} />
+              </div>
             ))}
           </div>
         )}

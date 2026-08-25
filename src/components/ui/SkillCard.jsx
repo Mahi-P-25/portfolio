@@ -1,15 +1,22 @@
 import { memo } from "react"
+import { motion } from "framer-motion"
 
-function SkillCard({ name, index }) {
+function SkillCard({ name, category, index }) {
   return (
-    <div
-      className="group relative px-6 py-5 rounded-xl border border-border/80 bg-card transition-all duration-500 hover:border-accent/25 hover:bg-card/60 hover:-translate-y-[3px] hover:shadow-[0_8px_30px_-12px_rgba(214,198,168,0.08)]"
-      style={{ animationDelay: `${index * 60}ms` }}
+    <motion.div
+      className="skill-card group relative px-6 py-5 rounded-xl border border-border/80 bg-card transition-colors duration-500 hover:border-accent/25 hover:bg-card/60"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ delay: index * 0.06, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
       <span className="font-body text-sm font-medium text-foreground tracking-wide block group-hover:text-accent/90 transition-colors duration-500">
         {name}
       </span>
-    </div>
+      <span className="font-body text-[10px] uppercase tracking-[0.2em] text-muted/60 block mt-1.5">
+        {category}
+      </span>
+    </motion.div>
   )
 }
 

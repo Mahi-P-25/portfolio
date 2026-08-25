@@ -106,7 +106,7 @@ function Navbar() {
           className="font-heading text-lg text-foreground tracking-tight hover:text-accent transition-colors duration-500"
           aria-label="Back to top"
         >
-          MV
+          MV<span className="text-accent" aria-hidden="true">.</span>
         </a>
         <div className="hidden md:flex items-center gap-8" role="list">
           {sections.map((s) => (
@@ -116,7 +116,7 @@ function Navbar() {
               role="listitem"
               aria-current={active === s.id ? "true" : undefined}
               className={twMerge(
-                "relative font-body text-xs tracking-[0.15em] uppercase transition-all duration-500 py-1",
+                "nav-link relative font-body text-xs tracking-[0.18em] uppercase transition-colors duration-500 py-1",
                 active === s.id
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
@@ -124,7 +124,10 @@ function Navbar() {
             >
               {s.label}
               {active === s.id && (
-                <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent" />
+                <span
+                  aria-hidden="true"
+                  className="nav-beacon absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent"
+                />
               )}
             </a>
           ))}
@@ -165,7 +168,7 @@ function Navbar() {
               aria-current={active === s.id ? "true" : undefined}
               onClick={() => setMenuOpen(false)}
               className={twMerge(
-                "relative block font-body text-sm uppercase tracking-[0.15em] transition-all duration-500 py-4",
+                "nav-link relative block font-body text-sm uppercase tracking-[0.18em] transition-colors duration-500 py-4",
                 active === s.id
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
@@ -173,7 +176,10 @@ function Navbar() {
             >
               {s.label}
               {active === s.id && (
-                <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent" />
+                <span
+                  aria-hidden="true"
+                  className="nav-beacon absolute left-0 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-accent"
+                />
               )}
             </a>
           ))}
