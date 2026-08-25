@@ -241,24 +241,17 @@
   text-shadow: 0 0 16px rgba(88, 166, 255, 0.35);
 }
 
-/* Active nav indicator: tiny illuminated gold beacon with a gentle pulse */
+/* Active nav indicator: gold destination beacon (static after entrance) */
 .nav-beacon {
   box-shadow:
     0 0 6px rgba(214, 198, 168, 0.6),
     0 0 14px rgba(214, 198, 168, 0.25);
-  animation:
-    navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
-    beaconPulse 3.4s ease-in-out 0.5s infinite;
+  animation: navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes navBeacon {
   from { opacity: 0; transform: scale(0.4); }
   to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes beaconPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
 }
 
 /* Hero name: cinematic light-from-above luminance falloff + one-shot light sweep */
@@ -272,10 +265,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Luminous edge: soft aura behind the editorial letterforms */
+  text-shadow: 0 0 34px rgba(240, 242, 248, 0.16);
 }
 
 .hero-title--sweep {
-  animation: heroTitleSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+  animation: heroTitleSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.05s both;
 }
 
 @keyframes heroTitleSweep {
@@ -345,6 +340,39 @@
   .scroll-glint {
     animation: none !important;
     opacity: 0;
+  }
+}
+
+/* ---------- Phase 5B: hero command deck ---------- */
+
+/* Technical markers and system readout activate once, then stay static */
+.hero-frame-corner {
+  animation: sysActivate 0.8s ease 0.85s both;
+}
+
+.sys-activate {
+  animation: sysActivate 0.7s ease 1.45s both;
+}
+
+.sys-dot {
+  animation: sysDotSettle 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.6s both;
+}
+
+@keyframes sysActivate {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sysDotSettle {
+  from { opacity: 0.4; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame-corner,
+  .sys-activate,
+  .sys-dot {
+    animation: none !important;
   }
 }
 

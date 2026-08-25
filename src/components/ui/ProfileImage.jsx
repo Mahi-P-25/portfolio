@@ -78,6 +78,12 @@ function ProfileImage() {
 
         {/* Orbital targeting system: dashed trajectory + leading arc + beacon */}
         <div aria-hidden="true" className="orbit-activate absolute -inset-7 pointer-events-none">
+          <div className="absolute -top-4 left-0 hidden lg:flex items-center gap-2 select-none">
+            <span className="w-1.5 h-px bg-accent/40" />
+            <span className="font-body text-[8px] tracking-[0.26em] uppercase text-muted/50">
+              Ident // M.Vardhan
+            </span>
+          </div>
           <svg
             className="orbit-ring absolute inset-0 w-full h-full"
             viewBox="0 0 100 100"

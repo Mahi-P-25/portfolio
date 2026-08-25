@@ -10,12 +10,15 @@ function SkillCard({ name, category, index }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.06, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
-      <span
-        aria-hidden="true"
-        className="absolute right-4 top-3 font-body text-[10px] tracking-[0.2em] text-muted/40 select-none"
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      <div className="flex items-center gap-1.5 mb-2.5">
+        <span
+          aria-hidden="true"
+          className="hidden sm:block w-[3px] h-[3px] rounded-full bg-muted/40 transition-all duration-500 group-hover:bg-ion/80 group-hover:shadow-[0_0_6px_rgba(88,166,255,0.6)]"
+        />
+        <span aria-hidden="true" className="font-body text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-muted/35 sm:text-muted/40 select-none">
+          System {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
       <span className="font-body text-sm font-medium text-foreground tracking-wide block group-hover:text-accent/90 transition-colors duration-500">
         {name}
       </span>

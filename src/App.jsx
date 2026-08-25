@@ -36,6 +36,20 @@ function App() {
 
       <div className="min-h-screen bg-bg isolate">
         <Starfield />
+        {/* Command-console viewport frame: corner brackets + faint scanline texture (desktop only) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[9998] hidden lg:block"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to bottom, rgba(3, 5, 9, 0) 0px, rgba(3, 5, 9, 0) 2px, rgba(3, 5, 9, 0.11) 2px, rgba(3, 5, 9, 0.11) 3px)",
+          }}
+        >
+          <span className="absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-accent/25" />
+          <span className="absolute right-3 top-3 h-3.5 w-3.5 border-r border-t border-accent/25" />
+          <span className="absolute bottom-3 left-3 h-3.5 w-3.5 border-b border-l border-accent/25" />
+          <span className="absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-accent/25" />
+        </div>
         <Navbar />
         <main>
           <Hero />

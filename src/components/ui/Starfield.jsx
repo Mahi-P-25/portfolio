@@ -11,11 +11,44 @@ function mulberry32(seed) {
 }
 
 const LAYERS = [
-  { id: "dust", count: 14, radius: [2.2, 3.4], opacity: [0.05, 0.11], seed: 7309, driftX: "-14px", driftY: "9px", duration: "300s", parallax: -0.015 },
+  { id: "dust", count: 18, radius: [2.2, 3.4], opacity: [0.05, 0.11], seed: 7309, driftX: "-14px", driftY: "9px", duration: "300s", parallax: -0.015 },
   { id: "deep", count: 90, radius: [0.35, 0.7], opacity: [0.18, 0.45], seed: 1207, driftX: "-8px", driftY: "5px", duration: "260s", parallax: -0.02 },
   { id: "mid", count: 50, radius: [0.5, 1.0], opacity: [0.3, 0.7], seed: 4213, driftX: "12px", driftY: "-9px", duration: "190s", parallax: -0.05 },
   { id: "near", count: 20, radius: [0.8, 1.4], opacity: [0.5, 0.95], seed: 9011, driftX: "18px", driftY: "-13px", duration: "150s", parallax: -0.09 },
 ]
+
+// Distant star clusters + long-exposure drift streaks. Computed once at module
+// scope with a dedicated seed so the main field sequence is never disturbed.
+const DEEP_EXTRAS = (() => {
+  const rand = mulberry32(31337)
+  const clusters = [
+    { x: 210, y: 260, spread: 55, count: 7 },
+    { x: 720, y: 620, spread: 65, count: 7 },
+    { x: 520, y: 140, spread: 40, count: 4 },
+  ]
+  const stars = clusters.flatMap(({ x, y, spread, count }) =>
+    Array.from({ length: count }, () => ({
+      // Triangular distribution keeps members loosely gathered, not gridded.
+      cx: Math.round((x + (rand() + rand() - 1) * spread) * 10) / 10,
+      cy: Math.round((y + (rand() + rand() - 1) * spread) * 10) / 10,
+      r: 0.3 + rand() * 0.3,
+      o: Number((0.14 + rand() * 0.24).toFixed(2)),
+    }))
+  )
+  const streaks = [
+    { x1: 120, y1: 340, len: 62, dy: 2 },
+    { x1: 640, y1: 180, len: 48, dy: -2 },
+    { x1: 420, y1: 800, len: 74, dy: 2 },
+    { x1: 850, y1: 480, len: 44, dy: -1 },
+  ].map(({ x1, y1, len, dy }) => ({
+    x1,
+    y1,
+    x2: x1 + len,
+    y2: y1 + dy,
+    o: Number((0.04 + rand() * 0.04).toFixed(3)),
+  }))
+  return { stars, streaks }
+})()
 
 // Deterministic tint assignment. Uses a SEPARATE seeded stream so decorative
 // values never shift the positional sequence — the star layout stays stable.
@@ -61,6 +94,26 @@ function StarLayer({ config }) {
           viewBox="0 0 1000 1000"
           preserveAspectRatio="xMidYMid slice"
         >
+          {config.id === "deep" && (
+            <g>
+              {DEEP_EXTRAS.streaks.map((s, i) => (
+                <line
+                  key={`streak-${i}`}
+                  x1={s.x1}
+                  y1={s.y1}
+                  x2={s.x2}
+                  y2={s.y2}
+                  stroke="#C9DDF5"
+                  strokeWidth="0.5"
+                  strokeLinecap="round"
+                  opacity={s.o}
+                />
+              ))}
+              {DEEP_EXTRAS.stars.map((s, i) => (
+                <circle key={`cluster-${i}`} cx={s.cx} cy={s.cy} r={s.r} fill="#DCE8FA" opacity={s.o} />
+              ))}
+            </g>
+          )}
           {stars.map((star, i) => (
             <g key={i}>
               {star.halo && (

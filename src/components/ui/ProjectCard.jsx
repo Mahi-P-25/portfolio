@@ -26,6 +26,16 @@ function ProjectCard({ project, index }) {
           <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
         )}
 
+        {/* Flagship targeting brackets */}
+        {project.featured && (
+          <>
+            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 hidden md:block w-3.5 h-3.5 border-l border-t border-accent/25" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 hidden md:block w-3.5 h-3.5 border-r border-t border-accent/25" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 hidden md:block w-3.5 h-3.5 border-b border-l border-accent/25" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 hidden md:block w-3.5 h-3.5 border-b border-r border-accent/25" />
+          </>
+        )}
+
         {/* Orbital trajectory motif */}
         <svg
           aria-hidden="true"
@@ -43,6 +53,13 @@ function ProjectCard({ project, index }) {
             strokeDasharray="210 92"
             transform="rotate(-30 50 50)"
           />
+        </svg>
+        <svg
+          aria-hidden="true"
+          className="absolute -top-16 -right-16 w-56 h-56 pointer-events-none opacity-70 transition-opacity duration-700 group-hover:opacity-100 hidden md:block"
+          viewBox="0 0 100 100"
+          fill="none"
+        >
           <circle
             cx="50"
             cy="50"
@@ -67,6 +84,9 @@ function ProjectCard({ project, index }) {
           <div className="flex items-center justify-between">
             {project.logo ? (
               <div className="relative">
+                {project.featured && (
+                  <span aria-hidden="true" className="absolute -inset-3 rounded-full border border-accent/15" />
+                )}
                 <div
                   aria-hidden="true"
                   className={`absolute rounded-full blur-xl bg-accent/10 group-hover:bg-accent/[0.16] transition-colors duration-700 ${
@@ -102,12 +122,22 @@ function ProjectCard({ project, index }) {
             )}
           </div>
           <div>
-            <span
-              className="font-body text-[10px] text-muted/60 tracking-[0.25em] uppercase block mb-2 select-none"
-              aria-hidden="true"
-            >
-              Mission {String(index + 1).padStart(2, "0")}
-            </span>
+            <div className="flex items-center gap-3.5 mb-2">
+              <span
+                className="font-body text-[10px] text-muted/60 tracking-[0.25em] uppercase select-none transition-colors duration-500 group-hover:text-muted/90"
+                aria-hidden="true"
+              >
+                Mission {String(index + 1).padStart(2, "0")}
+              </span>
+              {project.featured && (
+                <span
+                  aria-hidden="true"
+                  className="font-body text-[9px] text-accent/60 tracking-[0.22em] uppercase select-none"
+                >
+                  Primary
+                </span>
+              )}
+            </div>
             <h3 className="font-heading text-2xl md:text-3xl text-foreground leading-snug tracking-tight">
               {project.title}
             </h3>

@@ -9,6 +9,9 @@ function Projects() {
     <section id="projects" className="py-section-mobile md:py-section">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <Reveal>
+          <p aria-hidden="true" className="font-body text-[9px] tracking-[0.3em] uppercase text-muted/50 mb-3 select-none">
+            Mission Control
+          </p>
           <SectionHeading number={4} title="Projects" />
         </Reveal>
 

@@ -3,11 +3,11 @@ import { twMerge } from "tailwind-merge"
 import { Menu, X } from "lucide-react"
 
 const sections = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "learning", label: "Learning" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", num: "01" },
+  { id: "skills", label: "Skills", num: "02" },
+  { id: "projects", label: "Projects", num: "03" },
+  { id: "learning", label: "Learning", num: "04" },
+  { id: "contact", label: "Contact", num: "05" },
 ]
 
 function Navbar() {
@@ -112,6 +112,7 @@ function Navbar() {
           <span aria-hidden="true" className="hidden lg:block w-px h-4 bg-border" />
           <span aria-hidden="true" className="hidden lg:block font-body text-[10px] uppercase tracking-[0.28em] text-muted/70 select-none">
             M.Vardhan
+            <span className="ml-2 inline-block w-[3px] h-[3px] rounded-full bg-accent/70 shadow-[0_0_5px_rgba(214,198,168,0.5)] align-middle" />
           </span>
         </div>
         <div className="hidden md:flex items-center gap-8" role="list">
@@ -128,6 +129,11 @@ function Navbar() {
                   : "text-muted hover:text-foreground"
               )}
             >
+              {s.num && (
+                <span aria-hidden="true" className="mr-1.5 font-body text-[9px] tracking-wider text-muted/50 select-none">
+                  {s.num}
+                </span>
+              )}
               {s.label}
               {active !== s.id && (
                 <span

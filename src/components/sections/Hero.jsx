@@ -47,10 +47,10 @@ function buildVariants(reduce) {
   }
 
   return {
-    // Complete reveal lands in roughly 1.5s; CTAs arrive last.
+    // Command-deck boot: subject first, identity follows, CTAs last (~1.7s).
     container: {
       hidden: {},
-      visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+      visible: { transition: { staggerChildren: 0.13, delayChildren: 0.2 } },
     },
     media: {
       hidden: { opacity: 0, y: 14, scale: 0.97, filter: "brightness(0.7)" },
@@ -77,7 +77,7 @@ function buildVariants(reduce) {
     },
     atmosphere: {
       hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { duration: 1.2, delay: 1.05 } },
+      visible: { opacity: 1, transition: { duration: 1.0, delay: 1.2 } },
     },
   }
 }
@@ -104,7 +104,33 @@ function Hero() {
         <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[rgba(88,166,255,0.035)] to-transparent" />
       </motion.div>
 
-      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
+      {/* Command-deck atmosphere: faint champagne lift behind the identity */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[380px] rounded-full bg-accent/[0.04] blur-[100px]"
+      />
+
+      {/* System readout: one-shot activation on the upper technical line */}
+      <div
+        aria-hidden="true"
+        className="sys-activate pointer-events-none absolute inset-x-0 top-[7.25rem] hidden lg:block"
+      >
+        <div className="max-w-6xl mx-auto px-10 flex items-center gap-3">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-ion/15" />
+          <span className="sys-dot w-[3px] h-[3px] rounded-full bg-accent/80 shadow-[0_0_6px_rgba(214,198,168,0.6)]" />
+          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-muted/60 select-none">
+            System // Online
+          </span>
+        </div>
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-6 md:px-10 w-full">
+        {/* Command-deck frame markers */}
+        <span aria-hidden="true" className="hero-frame-corner pointer-events-none absolute left-2 top-2 hidden md:block w-4 h-4 border-l border-t border-accent/20" />
+        <span aria-hidden="true" className="hero-frame-corner pointer-events-none absolute right-2 top-2 hidden md:block w-4 h-4 border-r border-t border-accent/20" />
+        <span aria-hidden="true" className="hero-frame-corner pointer-events-none absolute bottom-2 left-2 hidden md:block w-4 h-4 border-b border-l border-accent/20" />
+        <span aria-hidden="true" className="hero-frame-corner pointer-events-none absolute bottom-2 right-2 hidden md:block w-4 h-4 border-b border-r border-accent/20" />
+
         <motion.div
           variants={variants.container}
           initial="hidden"
@@ -119,13 +145,15 @@ function Hero() {
           </motion.div>
 
           <div className="md:col-span-3 space-y-8 md:space-y-9 text-center md:text-left">
-            <motion.p
-              variants={variants.item}
-              className="font-body text-[11px] md:text-xs tracking-[0.35em] uppercase text-muted select-none"
-            >
-              Developer <span className="text-accent/60" aria-hidden="true">·</span> Engineer{" "}
-              <span className="text-accent/60" aria-hidden="true">·</span> Builder
-            </motion.p>
+            <motion.div variants={variants.item}>
+              <p aria-hidden="true" className="hidden lg:block font-body text-[9px] tracking-[0.32em] uppercase text-muted/40 select-none mb-4">
+                Personnel // MV-01
+              </p>
+              <p className="font-body text-[11px] md:text-xs tracking-[0.35em] uppercase text-muted select-none">
+                Developer <span className="text-accent/60" aria-hidden="true">·</span> Engineer{" "}
+                <span className="text-accent/60" aria-hidden="true">·</span> Builder
+              </p>
+            </motion.div>
 
             <motion.h1
               variants={variants.title}
@@ -133,6 +161,12 @@ function Hero() {
             >
               {profile.name}
             </motion.h1>
+
+            <motion.div
+              variants={variants.item}
+              aria-hidden="true"
+              className="h-px w-16 bg-gradient-to-r from-accent/50 via-ion/25 to-transparent mx-auto md:mx-0"
+            />
 
             <motion.p
               variants={variants.item}
