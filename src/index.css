@@ -219,6 +219,14 @@
     0 0 14px rgba(88, 166, 255, 0.28);
 }
 
+/* Target-lock state: warm champagne core crossfaded over the ion core */
+.energy-cursor-core--gold {
+  background: radial-gradient(circle at center, #FFF8EC 0%, #E8D5AC 55%, rgba(214, 198, 168, 0.4) 100%);
+  box-shadow:
+    0 0 6px rgba(232, 213, 172, 0.5),
+    0 0 14px rgba(214, 198, 168, 0.28);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .star-layer,
   .star-layer--twinkle {
@@ -233,12 +241,14 @@
   text-shadow: 0 0 16px rgba(88, 166, 255, 0.35);
 }
 
-/* Active nav indicator: tiny illuminated gold beacon */
+/* Active nav indicator: tiny illuminated gold beacon with a gentle pulse */
 .nav-beacon {
   box-shadow:
     0 0 6px rgba(214, 198, 168, 0.6),
     0 0 14px rgba(214, 198, 168, 0.25);
-  animation: navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation:
+    navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+    beaconPulse 3.4s ease-in-out 0.5s infinite;
 }
 
 @keyframes navBeacon {
@@ -246,12 +256,30 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-/* Hero name: cinematic light-from-above luminance falloff */
+@keyframes beaconPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Hero name: cinematic light-from-above luminance falloff + one-shot light sweep */
 .hero-title {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F0F2F8 42%, rgba(240, 242, 248, 0.78) 100%);
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F0F2F8 42%, rgba(240, 242, 248, 0.78) 100%),
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%);
+  background-size: 100% 100%, 240% 100%;
+  background-position: 0 0, -170% 0;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.hero-title--sweep {
+  animation: heroTitleSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+}
+
+@keyframes heroTitleSweep {
+  to { background-position: 0 0, 240% 0; }
 }
 
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -270,13 +298,33 @@
   animation: orbitSpin 44s linear infinite;
 }
 
+/* Orbital system activates after the portrait emerges */
+.orbit-activate {
+  animation: orbitActivate 0.9s ease 0.6s both;
+}
+
+@keyframes orbitActivate {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Gold beacon locks in after the orbit is visible */
+.orbit-beacon {
+  animation: orbitBeacon 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
+}
+
+@keyframes orbitBeacon {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @keyframes orbitSpin {
   to { transform: rotate(360deg); }
 }
 
-/* Scroll cue: single glint descending a thin track */
+/* Scroll cue: a single glint descends the track once, then rests quiet */
 .scroll-glint {
-  animation: scrollGlint 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: scrollGlint 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.8s 1 both;
 }
 
 @keyframes scrollGlint {
@@ -287,7 +335,10 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-beacon,
   .orbit-ring,
-  .orbit-satellite {
+  .orbit-satellite,
+  .orbit-activate,
+  .orbit-beacon,
+  .hero-title--sweep {
     animation: none !important;
   }
 
@@ -299,20 +350,52 @@
 
 /* ---------- Phase 3: section cohesion ---------- */
 
-/* Skill module: faint champagne energy edge along the top border on hover */
+/* Skill module: champagne energy line travels along the top edge on hover */
 .skill-card::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 1px;
-  border-radius: 1rem 1rem 0 0;
-  background: linear-gradient(90deg, transparent, rgba(214, 198, 168, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(214, 198, 168, 0.45), transparent);
+  background-size: 200% 100%;
   opacity: 0;
   transition: opacity 0.5s ease;
 }
 
 .skill-card:hover::before {
   opacity: 1;
+  animation: skillEdgeScan 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes skillEdgeScan {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+
+/* Mission dossier: a single soft energy band sweeps down the card on hover */
+.mission-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12%;
+  background: linear-gradient(180deg, transparent, rgba(214, 198, 168, 0.06), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mission-card:hover::after {
+  animation: missionScan 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes missionScan {
+  0% { opacity: 0; transform: translateY(-120%); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(860%); }
 }
 
 /* Milestone nodes: quiet beacon glow */
@@ -338,5 +421,13 @@
   .journey-glint {
     animation: none !important;
     opacity: 0 !important;
+  }
+
+  .skill-card:hover::before {
+    animation: none !important;
+  }
+
+  .mission-card::after {
+    display: none;
   }
 }

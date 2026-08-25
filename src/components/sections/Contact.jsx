@@ -31,10 +31,19 @@ function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="font-body text-base md:text-lg text-muted leading-relaxed max-w-prose mx-auto mb-16">
+          <p className="font-body text-base md:text-lg text-muted leading-relaxed max-w-prose mx-auto">
             I'm always open to connecting with fellow developers, mentors, and
             anyone who shares similar interests. Feel free to reach out.
           </p>
+        </Reveal>
+
+        <Reveal delay={0.18}>
+          <div className="flex flex-col items-center gap-8 mt-12 mb-10" aria-hidden="true">
+            <span className="block w-px h-10 bg-gradient-to-b from-ion/30 to-transparent" />
+            <span className="font-body text-[10px] tracking-[0.32em] uppercase text-muted/60 select-none">
+              Establish Connection
+            </span>
+          </div>
         </Reveal>
 
         <div className="flex flex-wrap justify-center gap-4">
@@ -46,6 +55,7 @@ function Contact() {
               rel="noopener noreferrer"
               variant="secondary"
               size="lg"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
             >
               <GithubIcon size={18} />
               GitHub
@@ -59,6 +69,7 @@ function Contact() {
               rel="noopener noreferrer"
               variant="secondary"
               size="lg"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
             >
               <LinkedinIcon size={18} />
               LinkedIn
@@ -70,6 +81,7 @@ function Contact() {
               href={`mailto:${profile.email}`}
               variant="secondary"
               size="lg"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
             >
               <Mail size={18} />
               Email

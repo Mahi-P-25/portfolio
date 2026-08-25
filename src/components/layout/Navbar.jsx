@@ -101,13 +101,19 @@ function Navbar() {
       aria-label="Main navigation"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-        <a
-          href="#hero"
-          className="font-heading text-lg text-foreground tracking-tight hover:text-accent transition-colors duration-500"
-          aria-label="Back to top"
-        >
-          MV<span className="text-accent" aria-hidden="true">.</span>
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="#hero"
+            className="font-heading text-lg text-foreground tracking-tight hover:text-accent transition-colors duration-500"
+            aria-label="Back to top"
+          >
+            MV<span className="text-accent" aria-hidden="true">.</span>
+          </a>
+          <span aria-hidden="true" className="hidden lg:block w-px h-4 bg-border" />
+          <span aria-hidden="true" className="hidden lg:block font-body text-[10px] uppercase tracking-[0.28em] text-muted/70 select-none">
+            M.Vardhan
+          </span>
+        </div>
         <div className="hidden md:flex items-center gap-8" role="list">
           {sections.map((s) => (
             <a
@@ -116,13 +122,19 @@ function Navbar() {
               role="listitem"
               aria-current={active === s.id ? "true" : undefined}
               className={twMerge(
-                "nav-link relative font-body text-xs tracking-[0.18em] uppercase transition-colors duration-500 py-1",
+                "nav-link group relative font-body text-xs tracking-[0.18em] uppercase transition-colors duration-500 py-1",
                 active === s.id
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
               )}
             >
               {s.label}
+              {active !== s.id && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 right-0 h-px origin-left scale-x-0 bg-gradient-to-r from-ion/60 via-ion/25 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
+              )}
               {active === s.id && (
                 <span
                   aria-hidden="true"
@@ -168,13 +180,19 @@ function Navbar() {
               aria-current={active === s.id ? "true" : undefined}
               onClick={() => setMenuOpen(false)}
               className={twMerge(
-                "nav-link relative block font-body text-sm uppercase tracking-[0.18em] transition-colors duration-500 py-4",
+                "nav-link group relative block font-body text-sm uppercase tracking-[0.18em] transition-colors duration-500 py-4",
                 active === s.id
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
               )}
             >
               {s.label}
+              {active !== s.id && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2 left-0 right-0 h-px origin-left scale-x-0 bg-gradient-to-r from-ion/60 via-ion/25 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
+              )}
               {active === s.id && (
                 <span
                   aria-hidden="true"

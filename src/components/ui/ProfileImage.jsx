@@ -76,8 +76,8 @@ function ProfileImage() {
       <div className="relative">
         <div className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/50 via-accent/25 to-ion/20" />
 
-        {/* Orbital trajectory: hairline dashed path with a slow satellite */}
-        <div aria-hidden="true" className="absolute -inset-7 pointer-events-none">
+        {/* Orbital targeting system: dashed trajectory + leading arc + beacon */}
+        <div aria-hidden="true" className="orbit-activate absolute -inset-7 pointer-events-none">
           <svg
             className="orbit-ring absolute inset-0 w-full h-full"
             viewBox="0 0 100 100"
@@ -93,8 +93,24 @@ function ProfileImage() {
             />
           </svg>
           <div className="orbit-satellite absolute inset-0">
-            <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent/80 shadow-[0_0_6px_rgba(214,198,168,0.6)]" />
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none">
+              <circle
+                cx="50"
+                cy="50"
+                r="49.5"
+                stroke="rgba(214, 198, 168, 0.35)"
+                strokeWidth="0.45"
+                strokeLinecap="round"
+                strokeDasharray="14 297"
+                transform="rotate(-112 50 50)"
+              />
+            </svg>
+            <span className="orbit-beacon absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent shadow-[0_0_8px_rgba(214,198,168,0.7)]" />
           </div>
+          <span className="targeting-corner absolute left-0 top-0 w-2.5 h-2.5 border-l border-t border-accent/25" />
+          <span className="targeting-corner absolute right-0 top-0 w-2.5 h-2.5 border-r border-t border-accent/25" />
+          <span className="targeting-corner absolute bottom-0 left-0 w-2.5 h-2.5 border-l border-b border-accent/25" />
+          <span className="targeting-corner absolute bottom-0 right-0 w-2.5 h-2.5 border-r border-b border-accent/25" />
         </div>
 
         <div className="absolute -inset-5 rounded-full bg-black/40 blur-md -z-10" />

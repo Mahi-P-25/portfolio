@@ -24,8 +24,17 @@ function EnergyCursor() {
   const bladeAngle = useSpring(90, { stiffness: 300, damping: 28 })
   const speed = useSpring(0, { stiffness: 220, damping: 26 })
 
-  const bladeStretch = useTransform(speed, [0, 1.4], [0.55, 1.35])
-  const bladeOpacity = useTransform(speed, [0, 0.25], [0, 1])
+  const bladeStretch = useTransform(speed, [0, 1.4], [0.4, 1.35])
+  const bladeOpacity = useTransform(speed, [0, 0.25], [0.35, 1])
+
+  // Smooth ion -> champagne transition instead of an abrupt class swap.
+  const goldMix = useSpring(0, { stiffness: 260, damping: 30 })
+
+  useEffect(() => {
+    goldMix.set(interactive ? 1 : 0)
+  }, [interactive, goldMix])
+
+  const goldBladeOpacity = useTransform([bladeOpacity, goldMix], ([o, g]) => o * g)
 
   useEffect(() => {
     setEnabled(isCursorSupported())
@@ -97,11 +106,9 @@ function EnergyCursor() {
       className="fixed inset-0 z-[10000] pointer-events-none"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      {/* Energy trail blade */}
+      {/* Energy trail blade: ion base crossfading to champagne on target lock */}
       <motion.div
-        className={`energy-cursor-blade absolute top-0 left-0 w-[3px] h-7 rounded-full ${
-          interactive ? "energy-cursor-blade--gold" : ""
-        }`}
+        className="energy-cursor-blade absolute top-0 left-0 w-[3px] h-7 rounded-full"
         style={{
           x: bladeX,
           y: bladeY,
@@ -112,8 +119,21 @@ function EnergyCursor() {
           marginTop: "-14px",
         }}
       />
+      <motion.div
+        aria-hidden="true"
+        className="energy-cursor-blade energy-cursor-blade--gold absolute top-0 left-0 w-[3px] h-7 rounded-full"
+        style={{
+          x: bladeX,
+          y: bladeY,
+          rotate: bladeAngle,
+          scaleY: bladeStretch,
+          opacity: goldBladeOpacity,
+          marginLeft: "-1.5px",
+          marginTop: "-14px",
+        }}
+      />
 
-      {/* Bright cursor core */}
+      {/* Bright cursor core: white-blue with champagne lock state */}
       <motion.div
         className="energy-cursor-core absolute top-0 left-0 w-1.5 h-1.5 rounded-full"
         animate={{ scale: interactive ? 2.1 : 1 }}
@@ -121,6 +141,19 @@ function EnergyCursor() {
         style={{
           x: coreX,
           y: coreY,
+          marginLeft: "-3px",
+          marginTop: "-3px",
+        }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="energy-cursor-core energy-cursor-core--gold absolute top-0 left-0 w-1.5 h-1.5 rounded-full"
+        animate={{ scale: interactive ? 2.1 : 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        style={{
+          x: coreX,
+          y: coreY,
+          opacity: goldMix,
           marginLeft: "-3px",
           marginTop: "-3px",
         }}

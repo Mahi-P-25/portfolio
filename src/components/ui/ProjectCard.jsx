@@ -20,11 +20,16 @@ function ProjectCard({ project, index }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ delay: index * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card p-8 md:p-10 transition-all duration-500 hover:border-accent/20 hover:bg-card/60 hover:-translate-y-[4px] hover:shadow-[0_16px_52px_-18px_rgba(214,198,168,0.12),0_12px_44px_-20px_rgba(88,166,255,0.10)]">
-        {/* Static orbital trajectory motif */}
+      <div className="mission-card relative overflow-hidden rounded-2xl border border-border/80 bg-card p-8 md:p-10 transition-all duration-500 hover:border-accent/20 hover:bg-card/60 hover:-translate-y-[4px] hover:shadow-[0_16px_52px_-18px_rgba(214,198,168,0.12),0_12px_44px_-20px_rgba(88,166,255,0.10)]">
+        {/* Flagship energy hairline */}
+        {project.featured && (
+          <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+        )}
+
+        {/* Orbital trajectory motif */}
         <svg
           aria-hidden="true"
-          className="absolute -top-16 -right-16 w-56 h-56 pointer-events-none"
+          className="absolute -top-16 -right-16 w-56 h-56 pointer-events-none opacity-70 transition-opacity duration-700 group-hover:opacity-100"
           viewBox="0 0 100 100"
           fill="none"
         >
@@ -32,9 +37,21 @@ function ProjectCard({ project, index }) {
             cx="50"
             cy="50"
             r="48"
-            stroke="rgba(214, 198, 168, 0.09)"
+            stroke="rgba(214, 198, 168, 0.10)"
             strokeWidth="0.35"
-            strokeDasharray="1 3"
+            strokeLinecap="round"
+            strokeDasharray="210 92"
+            transform="rotate(-30 50 50)"
+          />
+          <circle
+            cx="50"
+            cy="50"
+            r="36"
+            stroke="rgba(88, 166, 255, 0.07)"
+            strokeWidth="0.3"
+            strokeLinecap="round"
+            strokeDasharray="60 166"
+            transform="rotate(140 50 50)"
           />
         </svg>
 
@@ -52,7 +69,7 @@ function ProjectCard({ project, index }) {
               <div className="relative">
                 <div
                   aria-hidden="true"
-                  className={`absolute rounded-full blur-xl bg-accent/10 ${
+                  className={`absolute rounded-full blur-xl bg-accent/10 group-hover:bg-accent/[0.16] transition-colors duration-700 ${
                     project.featured ? "-inset-6" : "-inset-4"
                   }`}
                 />
@@ -74,33 +91,46 @@ function ProjectCard({ project, index }) {
             )}
             {project.status && (
               <span
-                className={`px-3 py-1 text-xs font-medium tracking-wide rounded-full border ${statusClass}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium tracking-wide rounded-full border ${statusClass}`}
               >
+                <span
+                  aria-hidden="true"
+                  className="w-1 h-1 rounded-full bg-current transition-transform duration-500 group-hover:scale-125"
+                />
                 {project.status}
               </span>
             )}
           </div>
           <div>
-            <span className="font-body text-xs text-muted/60 tracking-[0.25em] block mb-2" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
+            <span
+              className="font-body text-[10px] text-muted/60 tracking-[0.25em] uppercase block mb-2 select-none"
+              aria-hidden="true"
+            >
+              Mission {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="font-heading text-2xl md:text-3xl text-foreground leading-snug tracking-tight">
               {project.title}
             </h3>
+            <div aria-hidden="true" className="h-px w-12 mt-4 bg-gradient-to-r from-accent/40 to-transparent" />
           </div>
           <p className="font-body text-muted leading-relaxed max-w-prose">
             {project.description}
           </p>
           {project.tech && project.tech.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="px-3 py-1 text-xs font-medium text-muted/90 bg-foreground/[0.03] rounded-full border border-border/70"
-                >
-                  {t}
-                </span>
-              ))}
+            <div className="flex flex-col gap-2.5">
+              <span className="font-body text-[10px] uppercase tracking-[0.22em] text-muted/50">
+                Technology
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1 text-xs font-medium text-muted/90 bg-foreground/[0.03] rounded-full border border-border/70"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           )}
           {project.github && (

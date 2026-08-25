@@ -50,14 +50,15 @@ function buildVariants(reduce) {
     // Complete reveal lands in roughly 1.5s; CTAs arrive last.
     container: {
       hidden: {},
-      visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+      visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
     },
     media: {
-      hidden: { opacity: 0, y: 14, scale: 0.97 },
+      hidden: { opacity: 0, y: 14, scale: 0.97, filter: "brightness(0.7)" },
       visible: {
         opacity: 1,
         y: 0,
         scale: 1,
+        filter: "brightness(1)",
         transition: { duration: 0.9, ease: EASE_OUT },
       },
     },
@@ -76,7 +77,7 @@ function buildVariants(reduce) {
     },
     atmosphere: {
       hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { duration: 1.2, delay: 1.2 } },
+      visible: { opacity: 1, transition: { duration: 1.2, delay: 1.05 } },
     },
   }
 }
@@ -90,7 +91,7 @@ function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center pt-28 md:pt-32 pb-28 md:pb-32"
     >
-      {/* Horizon light: subconscious threshold into the next section */}
+      {/* Distant energy horizon */}
       <motion.div
         aria-hidden="true"
         variants={variants.atmosphere}
@@ -98,8 +99,9 @@ function Hero() {
         animate="visible"
         className="pointer-events-none absolute bottom-0 inset-x-0"
       >
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-        <div className="absolute bottom-[-1px] inset-x-0 h-16 bg-gradient-to-t from-[rgba(88,166,255,0.04)] to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+        <div className="absolute bottom-[-1px] left-1/2 -translate-x-1/2 w-2/3 h-[3px] rounded-full bg-accent/20 blur-md" />
+        <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[rgba(88,166,255,0.035)] to-transparent" />
       </motion.div>
 
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full">
@@ -127,7 +129,7 @@ function Hero() {
 
             <motion.h1
               variants={variants.title}
-              className="hero-title font-heading text-5xl sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.02] tracking-tight"
+              className="hero-title hero-title--sweep font-heading text-5xl sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.02] tracking-tight"
             >
               {profile.name}
             </motion.h1>

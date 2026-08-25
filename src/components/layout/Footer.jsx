@@ -36,6 +36,9 @@ function Footer() {
         <span className="font-heading text-sm text-muted/50 tracking-tight select-none" aria-hidden="true">
           MV<span className="text-accent/40">.</span>
         </span>
+        <span aria-hidden="true" className="font-body text-[10px] tracking-[0.3em] uppercase text-muted/40 select-none -mt-4">
+          End of Transmission
+        </span>
         <p className="font-body text-sm text-muted/80 text-center leading-relaxed max-w-md tracking-wide">
           Designed and built with care by {profile.name}.
         </p>
