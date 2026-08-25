@@ -5,7 +5,7 @@ const variants = {
   primary:
     "bg-foreground text-bg hover:bg-foreground/90 active:bg-foreground/80 hover:-translate-y-[3px] active:translate-y-0 border border-transparent shadow-sm hover:shadow-[0_8px_28px_-8px_rgba(245,245,245,0.12)] active:shadow-sm transition-all duration-500",
   secondary:
-    "bg-transparent text-foreground border border-border hover:bg-accent/8 hover:border-accent/35 hover:-translate-y-[3px] active:translate-y-0 active:bg-accent/15 hover:shadow-[0_8px_28px_-10px_rgba(214,198,168,0.08)] transition-all duration-500",
+    "bg-transparent text-foreground border border-border hover:bg-accent/8 hover:border-accent/35 hover:-translate-y-[3px] active:translate-y-0 active:bg-accent/15 hover:shadow-[0_8px_28px_-10px_rgba(190,38,44,0.12)] transition-all duration-500",
   ghost: "bg-transparent text-muted hover:text-foreground border border-transparent hover:-translate-y-[2px] active:translate-y-0 transition-all duration-500",
 }
 

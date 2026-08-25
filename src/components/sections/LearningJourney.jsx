@@ -41,7 +41,7 @@ function LearningJourney() {
           <div className="absolute left-[19px] top-0 bottom-0 w-px hidden md:block">
             <div aria-hidden="true" className="absolute inset-y-0 left-[-1px] w-[3px] rounded-full bg-accent/[0.06] blur-sm" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/25 to-transparent" />
-            <div aria-hidden="true" className="journey-glint absolute inset-x-[-1px] top-0 h-10 w-[3px] rounded-full bg-accent/50 shadow-[0_0_8px_rgba(214,198,168,0.5)]" />
+            <div aria-hidden="true" className="journey-glint absolute inset-x-[-1px] top-0 h-10 w-[3px] rounded-full bg-accent/50 shadow-[0_0_8px_rgba(190,38,44,0.5)]" />
           </div>
 
           <div className="space-y-12 md:space-y-16">
@@ -58,7 +58,7 @@ function LearningJourney() {
                     <div
                       className={`milestone-node w-2.5 h-2.5 rounded-full bg-accent ${
                         i === milestones.length - 1
-                          ? "shadow-[0_0_12px_rgba(214,198,168,0.7)]"
+                          ? "shadow-[0_0_12px_rgba(190,38,44,0.6)]"
                           : ""
                       }`}
                     />

@@ -55,7 +55,7 @@ function Contact() {
               rel="noopener noreferrer"
               variant="secondary"
               size="lg"
-              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(195,52,58,0.32)]"
             >
               <GithubIcon size={18} />
               GitHub
@@ -69,7 +69,7 @@ function Contact() {
               rel="noopener noreferrer"
               variant="secondary"
               size="lg"
-              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(195,52,58,0.32)]"
             >
               <LinkedinIcon size={18} />
               LinkedIn
@@ -81,7 +81,7 @@ function Contact() {
               href={`mailto:${profile.email}`}
               variant="secondary"
               size="lg"
-              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(88,166,255,0.35)]"
+              className="hover:bg-ion/10 hover:border-ion/40 hover:shadow-[0_10px_30px_-14px_rgba(195,52,58,0.32)]"
             >
               <Mail size={18} />
               Email

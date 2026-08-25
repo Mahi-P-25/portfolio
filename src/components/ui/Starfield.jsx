@@ -53,9 +53,9 @@ const DEEP_EXTRAS = (() => {
 // Deterministic tint assignment. Uses a SEPARATE seeded stream so decorative
 // values never shift the positional sequence — the star layout stays stable.
 function pickTint(t) {
-  if (t < 0.12) return "#A8D4FF"
-  if (t < 0.2) return "#EBDFC6"
-  return "#F5F8FF"
+  if (t < 0.06) return "#C96A6E"
+  if (t < 0.14) return "#B9BCC2"
+  return "#F2F3F5"
 }
 
 function generateStars({ count, radius, opacity, seed }) {
@@ -103,14 +103,14 @@ function StarLayer({ config }) {
                   y1={s.y1}
                   x2={s.x2}
                   y2={s.y2}
-                  stroke="#C9DDF5"
+                  stroke="#D6D8DC"
                   strokeWidth="0.5"
                   strokeLinecap="round"
                   opacity={s.o}
                 />
               ))}
               {DEEP_EXTRAS.stars.map((s, i) => (
-                <circle key={`cluster-${i}`} cx={s.cx} cy={s.cy} r={s.r} fill="#DCE8FA" opacity={s.o} />
+                <circle key={`cluster-${i}`} cx={s.cx} cy={s.cy} r={s.r} fill="#D8DADD" opacity={s.o} />
               ))}
             </g>
           )}
@@ -185,14 +185,6 @@ function Starfield() {
       aria-hidden="true"
       className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
     >
-      {/* Distant nebulae: static gradients, painted once */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 42% 30% at 72% 52%, rgba(46, 58, 120, 0.07), transparent), radial-gradient(ellipse 34% 26% at 18% 68%, rgba(214, 198, 168, 0.035), transparent)",
-        }}
-      />
       {LAYERS.map((config) => (
         <StarLayer key={config.id} config={config} />
       ))}

@@ -3,8 +3,8 @@ import { motion } from "framer-motion"
 
 const statusColors = {
   Completed: "text-foreground/75 bg-foreground/[0.04] border-foreground/15",
-  "In Development": "text-accent/90 bg-accent/[0.06] border-accent/25",
-  "In Progress": "text-amber-400/80 bg-amber-400/5 border-amber-400/15",
+  "In Development": "text-accent/95 bg-accent/[0.07] border-accent/30",
+  "In Progress": "text-muted bg-card border-border",
   "Coming Soon": "text-muted bg-card border-border",
 }
 
@@ -47,7 +47,7 @@ function ProjectCard({ project, index }) {
             cx="50"
             cy="50"
             r="48"
-            stroke="rgba(214, 198, 168, 0.10)"
+            stroke="rgba(205, 207, 213, 0.09)"
             strokeWidth="0.35"
             strokeLinecap="round"
             strokeDasharray="210 92"
@@ -64,7 +64,7 @@ function ProjectCard({ project, index }) {
             cx="50"
             cy="50"
             r="36"
-            stroke="rgba(88, 166, 255, 0.07)"
+            stroke="rgba(160, 163, 170, 0.06)"
             strokeWidth="0.3"
             strokeLinecap="round"
             strokeDasharray="60 166"

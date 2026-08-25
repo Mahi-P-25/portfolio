@@ -27,14 +27,14 @@ function EnergyCursor() {
   const bladeStretch = useTransform(speed, [0, 1.4], [0.4, 1.35])
   const bladeOpacity = useTransform(speed, [0, 0.25], [0.35, 1])
 
-  // Smooth ion -> champagne transition instead of an abrupt class swap.
-  const goldMix = useSpring(0, { stiffness: 260, damping: 30 })
+  // Smooth white -> crimson transition instead of an abrupt class swap.
+  const lockMix = useSpring(0, { stiffness: 260, damping: 30 })
 
   useEffect(() => {
-    goldMix.set(interactive ? 1 : 0)
-  }, [interactive, goldMix])
+    lockMix.set(interactive ? 1 : 0)
+  }, [interactive, lockMix])
 
-  const goldBladeOpacity = useTransform([bladeOpacity, goldMix], ([o, g]) => o * g)
+  const lockBladeOpacity = useTransform([bladeOpacity, lockMix], ([o, g]) => o * g)
 
   useEffect(() => {
     setEnabled(isCursorSupported())
@@ -106,7 +106,7 @@ function EnergyCursor() {
       className="fixed inset-0 z-[10000] pointer-events-none"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      {/* Energy trail blade: ion base crossfading to champagne on target lock */}
+      {/* Energy trail blade: white base crossfading to crimson on target lock */}
       <motion.div
         className="energy-cursor-blade absolute top-0 left-0 w-[3px] h-7 rounded-full"
         style={{
@@ -121,19 +121,19 @@ function EnergyCursor() {
       />
       <motion.div
         aria-hidden="true"
-        className="energy-cursor-blade energy-cursor-blade--gold absolute top-0 left-0 w-[3px] h-7 rounded-full"
+        className="energy-cursor-blade energy-cursor-blade--lock absolute top-0 left-0 w-[3px] h-7 rounded-full"
         style={{
           x: bladeX,
           y: bladeY,
           rotate: bladeAngle,
           scaleY: bladeStretch,
-          opacity: goldBladeOpacity,
+          opacity: lockBladeOpacity,
           marginLeft: "-1.5px",
           marginTop: "-14px",
         }}
       />
 
-      {/* Bright cursor core: white-blue with champagne lock state */}
+      {/* Cursor core: white at rest with crimson lock state */}
       <motion.div
         className="energy-cursor-core absolute top-0 left-0 w-1.5 h-1.5 rounded-full"
         animate={{ scale: interactive ? 2.1 : 1 }}
@@ -147,13 +147,13 @@ function EnergyCursor() {
       />
       <motion.div
         aria-hidden="true"
-        className="energy-cursor-core energy-cursor-core--gold absolute top-0 left-0 w-1.5 h-1.5 rounded-full"
+        className="energy-cursor-core energy-cursor-core--lock absolute top-0 left-0 w-1.5 h-1.5 rounded-full"
         animate={{ scale: interactive ? 2.1 : 1 }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
         style={{
           x: coreX,
           y: coreY,
-          opacity: goldMix,
+          opacity: lockMix,
           marginLeft: "-3px",
           marginTop: "-3px",
         }}

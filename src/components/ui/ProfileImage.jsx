@@ -58,7 +58,7 @@ function ProfileImage() {
         className="absolute -inset-20 rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at center, rgba(214, 198, 168, 0.15) 0%, transparent 65%)",
+            "radial-gradient(circle at center, rgba(255, 255, 255, 0.10) 0%, transparent 65%)",
           opacity: glowOpacity,
         }}
       />
@@ -74,7 +74,7 @@ function ProfileImage() {
         className="relative"
       >
       <div className="relative">
-        <div className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/50 via-accent/25 to-ion/20" />
+        <div className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/50 via-accent/20 to-accent/[0.08]" />
 
         {/* Orbital targeting system: dashed trajectory + leading arc + beacon */}
         <div aria-hidden="true" className="orbit-activate absolute -inset-7 pointer-events-none">
@@ -93,7 +93,7 @@ function ProfileImage() {
               cx="50"
               cy="50"
               r="49.5"
-              stroke="rgba(214, 198, 168, 0.16)"
+              stroke="rgba(205, 207, 213, 0.13)"
               strokeWidth="0.25"
               strokeDasharray="0.5 2.5"
             />
@@ -104,14 +104,14 @@ function ProfileImage() {
                 cx="50"
                 cy="50"
                 r="49.5"
-                stroke="rgba(214, 198, 168, 0.35)"
+                stroke="rgba(190, 38, 44, 0.32)"
                 strokeWidth="0.45"
                 strokeLinecap="round"
                 strokeDasharray="14 297"
                 transform="rotate(-112 50 50)"
               />
             </svg>
-            <span className="orbit-beacon absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent shadow-[0_0_8px_rgba(214,198,168,0.7)]" />
+            <span className="orbit-beacon absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-accent shadow-[0_0_8px_rgba(190,38,44,0.6)]" />
           </div>
           <span className="targeting-corner absolute left-0 top-0 w-2.5 h-2.5 border-l border-t border-accent/25" />
           <span className="targeting-corner absolute right-0 top-0 w-2.5 h-2.5 border-r border-t border-accent/25" />
@@ -126,7 +126,7 @@ function ProfileImage() {
             <div className="absolute -top-[1px] -left-[1px] -right-[1px] h-[40%] rounded-full bg-gradient-to-br from-white/[0.04] to-transparent" />
           </div>
 
-          <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden bg-accent/5 shadow-[0_0_25px_-8px_rgba(214,198,168,0.12)]">
+          <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden bg-accent/5 shadow-[0_0_25px_-8px_rgba(190,38,44,0.15)]">
             <picture>
               <source srcSet="/images/profile.webp" type="image/webp" />
               <img

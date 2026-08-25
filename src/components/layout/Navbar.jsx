@@ -112,7 +112,7 @@ function Navbar() {
           <span aria-hidden="true" className="hidden lg:block w-px h-4 bg-border" />
           <span aria-hidden="true" className="hidden lg:block font-body text-[10px] uppercase tracking-[0.28em] text-muted/70 select-none">
             M.Vardhan
-            <span className="ml-2 inline-block w-[3px] h-[3px] rounded-full bg-accent/70 shadow-[0_0_5px_rgba(214,198,168,0.5)] align-middle" />
+            <span className="ml-2 inline-block w-[3px] h-[3px] rounded-full bg-accent/70 shadow-[0_0_5px_rgba(190,38,44,0.5)] align-middle" />
           </span>
         </div>
         <div className="hidden md:flex items-center gap-8" role="list">

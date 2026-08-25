@@ -4,15 +4,16 @@
   --font-heading: "Playfair Display", serif;
   --font-body: "Inter", sans-serif;
 
-  /* Deep-space palette */
-  --color-bg: #06070A;
-  --color-surface: #0C0E14;
-  --color-card: #12151F;
-  --color-foreground: #F0F2F8;
-  --color-muted: #8B93A7;
+  /* Vader system: true black, charcoal structure, controlled crimson */
+  --color-bg: #050505;
+  --color-surface: #0D0D0F;
+  --color-card: #131316;
+  --color-foreground: #F2F2F2;
+  --color-muted: #8A8C92;
   --color-border: rgba(255, 255, 255, 0.08);
-  --color-accent: #D6C6A8;
-  --color-ion: #58A6FF;
+  --color-accent: #BE262C;
+  /* Interaction signal — crimson family (hover scans, links, indicators) */
+  --color-ion: #C3343A;
 
   --spacing-section: 10rem;
   --spacing-section-mobile: 6rem;
@@ -64,12 +65,12 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    /* Cinematic lighting: neutral charcoal reveals, no color washes */
     background:
-      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(214, 198, 168, 0.10), transparent),
-      radial-gradient(ellipse 55% 40% at 82% 8%, rgba(88, 166, 255, 0.045), transparent),
-      radial-gradient(ellipse 60% 45% at 8% 30%, rgba(46, 52, 105, 0.14), transparent),
-      radial-gradient(ellipse 70% 50% at 85% 90%, rgba(17, 24, 54, 0.28), transparent),
-      radial-gradient(ellipse 100% 50% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.35) 100%);
+      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(255, 255, 255, 0.045), transparent),
+      radial-gradient(ellipse 55% 40% at 82% 8%, rgba(255, 255, 255, 0.02), transparent),
+      radial-gradient(ellipse 70% 50% at 85% 90%, rgba(0, 0, 0, 0.5), transparent),
+      radial-gradient(ellipse 100% 50% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.4) 100%);
   }
 
   body::after {
@@ -90,7 +91,7 @@
   }
 
   ::selection {
-    background-color: rgba(214, 198, 168, 0.2);
+    background-color: rgba(190, 38, 44, 0.28);
     color: var(--color-foreground);
   }
 
@@ -194,37 +195,37 @@
 .energy-cursor-blade {
   background: linear-gradient(
     to bottom,
-    rgba(88, 166, 255, 0) 0%,
-    rgba(88, 166, 255, 0.35) 35%,
-    rgba(190, 227, 255, 0.75) 100%
+    rgba(255, 255, 255, 0) 0%,
+    rgba(230, 232, 238, 0.3) 35%,
+    rgba(248, 249, 252, 0.7) 100%
   );
-  box-shadow: 0 0 8px rgba(88, 166, 255, 0.25);
+  box-shadow: 0 0 8px rgba(240, 242, 245, 0.22);
 }
 
-/* Interactive hover: trail shifts from ion blue to champagne gold */
-.energy-cursor-blade--gold {
+/* Target lock: trail shifts to deep crimson */
+.energy-cursor-blade--lock {
   background: linear-gradient(
     to bottom,
-    rgba(214, 198, 168, 0) 0%,
-    rgba(214, 198, 168, 0.35) 35%,
-    rgba(240, 230, 205, 0.8) 100%
+    rgba(190, 38, 44, 0) 0%,
+    rgba(190, 38, 44, 0.4) 35%,
+    rgba(226, 92, 97, 0.8) 100%
   );
-  box-shadow: 0 0 8px rgba(214, 198, 168, 0.3);
+  box-shadow: 0 0 8px rgba(190, 38, 44, 0.35);
 }
 
 .energy-cursor-core {
-  background: radial-gradient(circle at center, #F4FAFF 0%, #9ECDFF 55%, rgba(88, 166, 255, 0.4) 100%);
+  background: radial-gradient(circle at center, #FFFFFF 0%, #E4E6EC 55%, rgba(210, 213, 220, 0.4) 100%);
   box-shadow:
-    0 0 6px rgba(160, 205, 255, 0.55),
-    0 0 14px rgba(88, 166, 255, 0.28);
+    0 0 6px rgba(245, 246, 250, 0.5),
+    0 0 14px rgba(235, 237, 242, 0.25);
 }
 
-/* Target-lock state: warm champagne core crossfaded over the ion core */
-.energy-cursor-core--gold {
-  background: radial-gradient(circle at center, #FFF8EC 0%, #E8D5AC 55%, rgba(214, 198, 168, 0.4) 100%);
+/* Target-lock state: crimson core crossfaded over the white core */
+.energy-cursor-core--lock {
+  background: radial-gradient(circle at center, #FFE9EA 0%, #D9565C 55%, rgba(190, 38, 44, 0.4) 100%);
   box-shadow:
-    0 0 6px rgba(232, 213, 172, 0.5),
-    0 0 14px rgba(214, 198, 168, 0.28);
+    0 0 6px rgba(217, 86, 92, 0.55),
+    0 0 14px rgba(190, 38, 44, 0.32);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -238,14 +239,14 @@
 
 /* Nav links gain a faint ion halo on hover (color transition comes from Tailwind classes) */
 .nav-link:hover {
-  text-shadow: 0 0 16px rgba(88, 166, 255, 0.35);
+  text-shadow: 0 0 16px rgba(195, 52, 58, 0.35);
 }
 
-/* Active nav indicator: gold destination beacon (static after entrance) */
+/* Active nav indicator: crimson destination beacon (static after entrance) */
 .nav-beacon {
   box-shadow:
-    0 0 6px rgba(214, 198, 168, 0.6),
-    0 0 14px rgba(214, 198, 168, 0.25);
+    0 0 6px rgba(190, 38, 44, 0.6),
+    0 0 14px rgba(190, 38, 44, 0.25);
   animation: navBeacon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -265,8 +266,10 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* Luminous edge: soft aura behind the editorial letterforms */
-  text-shadow: 0 0 34px rgba(240, 242, 248, 0.16);
+  /* Luminous edge: soft white aura + faint crimson reflection behind the editorial letterforms */
+  text-shadow:
+    0 0 34px rgba(242, 242, 242, 0.14),
+    0 0 64px rgba(190, 38, 44, 0.12);
 }
 
 .hero-title--sweep {
@@ -386,7 +389,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 198, 168, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(190, 38, 44, 0.45), transparent);
   background-size: 200% 100%;
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -410,7 +413,7 @@
   right: 0;
   top: 0;
   height: 12%;
-  background: linear-gradient(180deg, transparent, rgba(214, 198, 168, 0.06), transparent);
+  background: linear-gradient(180deg, transparent, rgba(190, 38, 44, 0.06), transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -429,8 +432,8 @@
 /* Milestone nodes: quiet beacon glow */
 .milestone-node {
   box-shadow:
-    0 0 6px rgba(214, 198, 168, 0.45),
-    0 0 14px rgba(214, 198, 168, 0.18);
+    0 0 6px rgba(190, 38, 44, 0.45),
+    0 0 14px rgba(190, 38, 44, 0.18);
 }
 
 /* Learning trajectory: a single slow pulse travelling down the line */
